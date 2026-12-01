@@ -1,0 +1,170 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --navy: #111827;
+  --ivory: #e8e5df;
+  --champagne: #b8a58a;
+  --bg: #f8f7f4;
+  --ink: #292929;
+  --ink2: #777777;
+  --terra: #d97745;
+  --line: rgba(17, 24, 39, 0.1);
+  --header-h: 76px;
+  --container: 1600px;
+}
+
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Inter", system-ui, sans-serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+.container-x {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: clamp(1.1rem, 4vw, 4.5rem);
+}
+
+/* ---------- Typography ---------- */
+.display-xl {
+  font-family: "Manrope", sans-serif;
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+  font-size: clamp(2.8rem, 7.5vw, 7.5rem);
+}
+.display-lg {
+  font-family: "Manrope", sans-serif;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  font-size: clamp(2.2rem, 5vw, 4.6rem);
+}
+.heading-md {
+  font-family: "Manrope", sans-serif;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  font-size: clamp(1.6rem, 3.2vw, 2.6rem);
+}
+.eyebrow {
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  font-size: clamp(0.66rem, 0.9vw, 0.78rem);
+  color: var(--ink2);
+}
+.lead {
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  line-height: 1.65;
+  color: var(--ink2);
+}
+
+/* ---------- Buttons (see common/Button.jsx) ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: clamp(0.8rem, 1.3vw, 1rem) clamp(1.5rem, 2.2vw, 2.1rem);
+  border-radius: 999px;
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  font-size: clamp(0.72rem, 0.95vw, 0.85rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease,
+    border-color 0.3s ease, opacity 0.3s ease;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+.btn svg {
+  transition: transform 0.3s ease;
+}
+.btn:hover svg {
+  transform: translateX(3px);
+}
+.btn-primary {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  background: var(--terra);
+  border-color: var(--terra);
+}
+.btn-accent {
+  background: var(--terra);
+  color: #fff;
+  border-color: var(--terra);
+}
+.btn-accent:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+.btn-ghost {
+  background: transparent;
+  color: inherit;
+  border-color: currentColor;
+  opacity: 0.85;
+}
+.btn-ghost:hover {
+  transform: translateY(-2px);
+  opacity: 1;
+}
+
+/* ---------- Nav underline ---------- */
+.nav-link {
+  position: relative;
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  color: inherit;
+  opacity: 0.85;
+  transition: opacity 0.3s ease;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  height: 2px;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: var(--terra);
+  transition: transform 0.35s ease;
+}
+.nav-link:hover {
+  opacity: 1;
+}
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
