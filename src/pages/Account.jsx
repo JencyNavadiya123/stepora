@@ -13,7 +13,7 @@ export default function Account() {
   return (
     <div className="container-x py-10 md:py-14">
       <Breadcrumb trail={[{ label: "Account" }]} />
-      <h1 className="mt-5 font-heading text-4xl font-extrabold text-navy">My account</h1>
+      <h1 className="mt-5 font-heading text-3xl sm:text-4xl font-extrabold text-navy">My account</h1>
 
       <div className="mt-8 flex flex-col items-start gap-6 rounded-3xl border border-line bg-navy p-8 text-white md:flex-row md:items-center md:justify-between">
         <div>

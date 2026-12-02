@@ -1,7 +1,7 @@
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import { OrbitControls, Stage, Html, useProgress } from "@react-three/drei";
-import { RotateCcw, RotateCw, Hand, ShoppingBag, Sparkles } from "lucide-react";
+import { RotateCcw, RotateCw, Hand, ShoppingBag, Sparkles, ZoomIn, ZoomOut } from "lucide-react";
 import Breadcrumb from "../components/common/Breadcrumb";
 import Shoe3D, { FINISHES } from "../components/three/Shoe3D";
 import { useCart } from "../context/CartContext";
@@ -44,7 +44,39 @@ export default function Customize() {
   const [finish, setFinish] = useState("balanced");
   const [custom, setCustom] = useState("#2f5bd0");
   const [auto, setAuto] = useState(true);
+  const [autoZoom, setAutoZoom] = useState(false);
   const [added, setAdded] = useState(false);
+  const [shoeHovered, setShoeHovered] = useState(false);
+  const controlsRef = useRef(null);
+
+  useEffect(() => {
+    if (!autoZoom) return undefined;
+
+    let frameId;
+    let startTime;
+    let baseDistance;
+    const animateZoom = (time) => {
+      const controls = controlsRef.current;
+      if (controls) {
+        if (startTime === undefined) startTime = time;
+        if (baseDistance === undefined) baseDistance = controls.getDistance();
+
+        const phase = ((time - startTime) / 3600) * Math.PI * 2;
+        const distanceScale = 1 - 0.12 * ((1 - Math.cos(phase)) / 2);
+        const direction = controls.object.position.clone().sub(controls.target).normalize();
+        const distance = Math.min(
+          controls.maxDistance,
+          Math.max(controls.minDistance, baseDistance * distanceScale)
+        );
+        controls.object.position.copy(controls.target).addScaledVector(direction, distance);
+        controls.update();
+      }
+      frameId = requestAnimationFrame(animateZoom);
+    };
+
+    frameId = requestAnimationFrame(animateZoom);
+    return () => cancelAnimationFrame(frameId);
+  }, [autoZoom]);
 
   const reset = () => {
     setStyle("street");
@@ -73,7 +105,7 @@ export default function Customize() {
       <div className="mt-5 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="eyebrow text-terra">3D Design Studio</p>
-          <h1 className="mt-2 font-heading text-4xl font-extrabold text-navy">Build your pair.</h1>
+          <h1 className="mt-2 font-heading text-3xl sm:text-4xl font-extrabold text-navy">Build your pair.</h1>
         </div>
         <p className="max-w-md text-sm text-ink2">
           Rotate, zoom and customize a real 3D sneaker. Drag to spin it, scroll to zoom.
@@ -83,17 +115,27 @@ export default function Customize() {
       <div className="mt-8 grid gap-8 lg:grid-cols-12">
         {/* 3D stage */}
         <div className="lg:col-span-7">
-          <div className="relative aspect-square w-full overflow-hidden rounded-3xl border border-line bg-gradient-to-br from-ivory to-white">
+          <div
+            className="relative aspect-square w-full overflow-hidden rounded-3xl border border-line bg-gradient-to-br from-ivory to-white"
+            style={{ cursor: shoeHovered ? "pointer" : "grab" }}
+          >
             <Canvas shadows dpr={[1, 2]} camera={{ fov: 40, position: [0, 0, 5] }}>
               <color attach="background" args={["#f4f2ed"]} />
               <Suspense fallback={<Loader />}>
                 <Stage environment="city" intensity={0.5} shadows="contact" adjustCamera={0.6}>
-                  <Shoe3D variantName={style} tint={tint} finishKey={finish} />
+                  <Shoe3D
+                    variantName={style}
+                    tint={tint}
+                    finishKey={finish}
+                    onHoverChange={setShoeHovered}
+                  />
                 </Stage>
               </Suspense>
               <OrbitControls
+                ref={controlsRef}
                 autoRotate={auto}
                 autoRotateSpeed={1.6}
+                onStart={() => setAutoZoom(false)}
                 enablePan={false}
                 enableDamping
                 minPolarAngle={0.1}
@@ -106,12 +148,58 @@ export default function Customize() {
             <div className="pointer-events-none absolute left-4 top-4 flex items-center gap-1.5 rounded-full bg-white/80 px-3 py-1.5 text-[0.65rem] font-semibold text-ink2 backdrop-blur">
               <Hand size={12} /> Drag to rotate · scroll to zoom
             </div>
-            <button
-              onClick={() => setAuto((a) => !a)}
-              className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-line bg-white/90 px-3 py-1.5 text-xs font-semibold text-navy backdrop-blur hover:border-terra"
-            >
-              {auto ? <RotateCw size={13} /> : <RotateCcw size={13} />} {auto ? "Spinning" : "Spin"}
-            </button>
+            {shoeHovered && (
+              <div className="pointer-events-none absolute bottom-16 left-1/2 -translate-x-1/2 rounded-full bg-navy/90 px-4 py-2 text-xs font-semibold text-white shadow-lg backdrop-blur">
+                STEPORA 3D shoe
+              </div>
+            )}
+            <div className="absolute right-4 top-4 flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setAuto((value) => !value)}
+                aria-pressed={auto}
+                className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white/90 px-3 py-1.5 text-xs font-semibold text-navy backdrop-blur hover:border-terra"
+              >
+                {auto ? <RotateCw size={13} /> : <RotateCcw size={13} />} {auto ? "Spinning" : "Spin"}
+              </button>
+              <button
+                type="button"
+                onClick={() => setAutoZoom((value) => !value)}
+                aria-pressed={autoZoom}
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold backdrop-blur transition-colors ${autoZoom ? "border-terra bg-terra text-white" : "border-line bg-white/90 text-navy hover:border-terra"}`}
+              >
+                {autoZoom ? <ZoomOut size={13} /> : <ZoomIn size={13} />}
+                Auto zoom {autoZoom ? "On" : "Off"}
+              </button>
+            </div>
+            <div className="absolute bottom-4 right-4 z-10 flex items-center gap-1 rounded-full border border-line bg-white/90 p-1 shadow-md backdrop-blur">
+              <button
+                type="button"
+                aria-label="Zoom out"
+                title="Zoom out"
+                onClick={() => {
+                  setAutoZoom(false);
+                  controlsRef.current?.dollyOut(1.2);
+                  controlsRef.current?.update();
+                }}
+                className="grid h-9 w-9 place-items-center rounded-full text-navy transition-colors hover:bg-bg"
+              >
+                <ZoomOut size={17} />
+              </button>
+              <button
+                type="button"
+                aria-label="Zoom in"
+                title="Zoom in"
+                onClick={() => {
+                  setAutoZoom(false);
+                  controlsRef.current?.dollyIn(1.2);
+                  controlsRef.current?.update();
+                }}
+                className="grid h-9 w-9 place-items-center rounded-full text-navy transition-colors hover:bg-bg"
+              >
+                <ZoomIn size={17} />
+              </button>
+            </div>
           </div>
         </div>
 

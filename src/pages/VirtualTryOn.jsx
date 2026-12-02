@@ -1,7 +1,8 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
+import { useSearchParams } from "react-router-dom";
 import { Info } from "lucide-react";
 import Breadcrumb from "../components/common/Breadcrumb";
-import { byGender } from "../data/products";
+import { byGender, getProduct } from "../data/products";
 import { BRANDS } from "../data/brands";
 
 const GENDERS = ["men", "women", "kids"];
@@ -15,13 +16,38 @@ const wornFor = (product) => {
 };
 
 export default function VirtualTryOn() {
-  const [gender, setGender] = useState("men");
+  const [params] = useSearchParams();
+  // Product passed from a product page (?product=id) — preselect it.
+  const initial = useMemo(() => {
+    const id = params.get("product");
+    return id ? getProduct(id) : null;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const [gender, setGender] = useState(initial?.gender || "men");
   const [brand, setBrand] = useState("all");
-  const [product, setProduct] = useState(null);
-  const [size, setSize] = useState(null);
+  const [product, setProduct] = useState(initial || null);
+  const [size, setSize] = useState(
+    initial ? initial.sizes[Math.floor(initial.sizes.length / 2)] : null
+  );
   const [imgOk, setImgOk] = useState(true);
 
   const pool = byGender(gender).filter((p) => brand === "all" || p.brand === brand);
+
+  // When the ?product= id in the URL changes (e.g. clicking "Try on" on any shoe
+  // while already on this page), jump straight to that product.
+  useEffect(() => {
+    const id = params.get("product");
+    if (!id) return;
+    const p = getProduct(id);
+    if (p && p.id !== product?.id) {
+      setGender(p.gender);
+      setBrand("all");
+      setProduct(p);
+      setSize(p.sizes[Math.floor(p.sizes.length / 2)]);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [params]);
 
   useEffect(() => {
     if (!product || !pool.find((p) => p.id === product.id)) {
@@ -34,8 +60,12 @@ export default function VirtualTryOn() {
 
   useEffect(() => setImgOk(true), [product]);
 
+  // Prefer a "worn on a model" image at /worn/<design>.png. If a product doesn't
+  // have one yet (e.g. a brand-new product), fall back to its studio shot so the
+  // try-on still works for EVERY product — no per-product setup required.
   const worn = wornFor(product);
-  const stageSrc = imgOk && worn ? worn : product?.image;
+  const showingWorn = imgOk && !!worn;
+  const stageSrc = showingWorn ? worn : product?.image;
 
   return (
     <div className="container-x py-10 md:py-14">
@@ -43,7 +73,7 @@ export default function VirtualTryOn() {
       <div className="mt-5 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="eyebrow text-terra">Innovation</p>
-          <h1 className="mt-2 font-heading text-4xl font-extrabold text-navy">Virtual Try-On</h1>
+          <h1 className="mt-2 font-heading text-3xl sm:text-4xl font-extrabold text-navy">Virtual Try-On</h1>
         </div>
         <p className="max-w-md text-sm text-ink2">
           See how any pair looks worn on a model. Pick an audience and a style to preview it on the foot.
@@ -67,10 +97,17 @@ export default function VirtualTryOn() {
               <img
                 key={stageSrc}
                 src={stageSrc}
-                alt={product ? `${product.brandName} ${product.name} worn` : "Try-on preview"}
+                alt={product ? `${product.brandName} ${product.name} ${showingWorn ? "worn" : "preview"}` : "Try-on preview"}
                 onError={() => setImgOk(false)}
-                className="h-full w-full object-cover"
+                className={showingWorn ? "h-full w-full object-cover" : "h-full w-full object-contain p-8 md:p-12"}
               />
+            )}
+            {/* Mode badge — tells the shopper whether this is a true worn shot
+                or a studio preview (shown for products without a worn image). */}
+            {product && (
+              <span className="absolute right-4 top-4 rounded-full bg-white/90 px-3 py-1 text-[0.6rem] font-bold uppercase tracking-wider text-navy backdrop-blur">
+                {showingWorn ? "Worn on model" : "Studio preview"}
+              </span>
             )}
             {product && (
               <div className="absolute bottom-4 left-4 rounded-xl bg-white/90 px-4 py-2.5 backdrop-blur">

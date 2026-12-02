@@ -158,6 +158,30 @@ body {
   transform: scaleX(1);
 }
 
+/* ---------- Hero flourishes ---------- */
+.hero-sheen {
+  background: linear-gradient(100deg, #ffffff 0%, #ffd9bf 28%, #d97745 48%, #ffd9bf 68%, #ffffff 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: hero-sheen 6s ease-in-out infinite;
+}
+@keyframes hero-sheen {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.hero-scroll-dot {
+  animation: hero-scroll 1.8s ease-in-out infinite;
+}
+@keyframes hero-scroll {
+  0% { transform: translateY(0); opacity: 0; }
+  40% { opacity: 1; }
+  80% { transform: translateY(14px); opacity: 0; }
+  100% { opacity: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

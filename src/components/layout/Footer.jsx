@@ -40,9 +40,9 @@ export default function Footer() {
     <footer className="relative overflow-hidden border-t border-line bg-ivory text-ink">
       <div className="container-x relative py-16 md:py-24">
         {/* Top: brand + newsletter */}
-        <div className="flex flex-col gap-10 border-b border-line pb-12 lg:flex-row lg:items-start lg:justify-between">
+        <div className="grid gap-12 border-b border-line pb-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(400px,0.9fr)] lg:items-start lg:gap-16">
           <div className="max-w-sm">
-            <Link to="/" className="font-heading text-3xl font-extrabold tracking-[0.26em]">
+            <Link to="/" className="font-heading text-2xl sm:text-3xl font-extrabold tracking-[0.2em] sm:tracking-[0.26em]">
               STEP<span className="text-terra">O</span>RA
             </Link>
             <p className="lead mt-4">
@@ -55,7 +55,7 @@ export default function Footer() {
                   key={label}
                   href="#"
                   aria-label={label}
-                  className="grid h-10 w-10 place-items-center rounded-full border border-line text-ink/70 transition-all hover:border-terra hover:text-terra"
+                  className="grid h-10 w-10 place-items-center rounded-full border border-line bg-white/40 text-ink/70 transition-all hover:-translate-y-0.5 hover:border-terra hover:bg-white hover:text-terra hover:shadow-sm"
                 >
                   <Icon size={17} strokeWidth={1.7} />
                 </a>
@@ -63,7 +63,9 @@ export default function Footer() {
             </div>
           </div>
 
-          <Newsletter />
+          <div className="lg:justify-self-end">
+            <Newsletter />
+          </div>
         </div>
 
         {/* Link columns */}

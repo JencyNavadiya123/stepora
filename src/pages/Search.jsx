@@ -23,7 +23,7 @@ export default function Search() {
   return (
     <div className="container-x py-10 md:py-14">
       <Breadcrumb trail={[{ label: "Search" }]} />
-      <h1 className="mt-5 font-heading text-4xl font-extrabold text-navy">Search</h1>
+      <h1 className="mt-5 font-heading text-3xl sm:text-4xl font-extrabold text-navy">Search</h1>
 
       <div className="relative mt-6 max-w-xl">
         <SearchIcon size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-ink2" />

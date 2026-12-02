@@ -1,0 +1,3109 @@
+[
+  {
+    "id": "nike-1",
+    "name": "Velocity 3",
+    "brand": "nike",
+    "brandName": "Nike",
+    "officialUrl": "https://www.nike.com/in/",
+    "category": "walking",
+    "gender": "men",
+    "price": 12999,
+    "originalPrice": null,
+    "rating": 4,
+    "reviews": 336,
+    "badge": "Bestseller",
+    "image": "/products/p2.png",
+    "colors": [
+      {
+        "name": "Midnight Navy",
+        "hex": "#1f2a44",
+        "img": "/products/p2.png",
+        "imgs": [
+          "/products/p2.png",
+          "/products/p2-b.png",
+          "/products/p2-t.png"
+        ]
+      }
+    ],
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "material": "Premium suede + EVA foam",
+    "features": [
+      "Durable high-traction outsole",
+      "Padded collar for lock-in comfort",
+      "Responsive energy-return cushioning"
+    ],
+    "description": "The Velocity 3 blends premium materials with everyday performance. Engineered for walking, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "adidas-2",
+    "name": "Cloud Strider 6",
+    "brand": "adidas",
+    "brandName": "Adidas",
+    "officialUrl": "https://www.adidas.co.in/",
+    "category": "training",
+    "gender": "women",
+    "price": 13999,
+    "originalPrice": null,
+    "rating": 4.1,
+    "reviews": 997,
+    "badge": "New",
+    "image": "/products/p3.png",
+    "colors": [
+      {
+        "name": "Terracotta Cream",
+        "hex": "#d9a07a",
+        "img": "/products/p3.png",
+        "imgs": [
+          "/products/p3.png",
+          "/products/p3-b.png",
+          "/products/p3-t.png"
+        ]
+      }
+    ],
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "material": "Full-grain leather + rubber",
+    "features": [
+      "Reinforced heel support",
+      "Breathable engineered upper",
+      "Lightweight foam midsole"
+    ],
+    "description": "The Cloud Strider 6 blends premium materials with everyday performance. Engineered for training, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "puma-3",
+    "name": "Aero Pulse 9",
+    "brand": "puma",
+    "brandName": "Puma",
+    "officialUrl": "https://in.puma.com/",
+    "category": "high-top",
+    "gender": "men",
+    "price": 2999,
+    "originalPrice": null,
+    "rating": 4.4,
+    "reviews": 580,
+    "badge": "Trending",
+    "image": "/products/p4.png",
+    "colors": [
+      {
+        "name": "Pure White",
+        "hex": "#f2f1ee",
+        "img": "/products/p4.png",
+        "imgs": [
+          "/products/p4.png",
+          "/products/p4-b.png",
+          "/products/p4-t.png"
+        ]
+      }
+    ],
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "material": "Premium suede + EVA foam",
+    "features": [
+      "Breathable engineered upper",
+      "Lightweight foam midsole",
+      "Reinforced heel support"
+    ],
+    "description": "The Aero Pulse 9 blends premium materials with everyday performance. Engineered for high top, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "new-balance-4",
+    "name": "Terra Trail 9",
+    "brand": "new-balance",
+    "brandName": "New Balance",
+    "officialUrl": "https://www.newbalance.com/",
+    "category": "running",
+    "gender": "women",
+    "price": 12999,
+    "originalPrice": null,
+    "rating": 4.5,
+    "reviews": 419,
+    "badge": null,
+    "image": "/products/p5.png",
+    "colors": [
+      {
+        "name": "Graphite",
+        "hex": "#3a3d44",
+        "img": "/products/p5.png",
+        "imgs": [
+          "/products/p5.png",
+          "/products/p5-b.png",
+          "/products/p5-t.png"
+        ]
+      }
+    ],
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "material": "Breathable mesh + responsive foam",
+    "features": [
+      "Lightweight foam midsole",
+      "Reinforced heel support",
+      "Breathable engineered upper"
+    ],
+    "description": "The Terra Trail 9 blends premium materials with everyday performance. Engineered for running, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "asics-5",
+    "name": "Momentum 5",
+    "brand": "asics",
+    "brandName": "ASICS",
+    "officialUrl": "https://www.asics.com/in/en-in/",
+    "category": "hiking",
+    "gender": "men",
+    "price": 11999,
+    "originalPrice": null,
+    "rating": 4.9,
+    "reviews": 768,
+    "badge": "New",
+    "image": "/products/p6.png",
+    "colors": [
+      {
+        "name": "Cobalt",
+        "hex": "#2f5bd0",
+        "img": "/products/p6.png",
+        "imgs": [
+          "/products/p6.png",
+          "/products/p6-b.png",
+          "/products/p6-t.png"
+        ]
+      }
+    ],
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "material": "Engineered knit + rubber outsole",
+    "features": [
+      "Breathable engineered upper",
+      "Lightweight foam midsole",
+      "Reinforced heel support"
+    ],
+    "description": "The Momentum 5 blends premium materials with everyday performance. Engineered for hiking, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "skechers-6",
+    "name": "Horizon 7",
+    "brand": "skechers",
+    "brandName": "Skechers",
+    "officialUrl": "https://www.skechers.in/",
+    "category": "sports",
+    "gender": "women",
+    "price": 4999,
+    "originalPrice": null,
+    "rating": 4.7,
+    "reviews": 830,
+    "badge": "Bestseller",
+    "image": "/products/p7.png",
+    "colors": [
+      {
+        "name": "Crimson",
+        "hex": "#b5323a",
+        "img": "/products/p7.png",
+        "imgs": [
+          "/products/p7.png",
+          "/products/p7-b.png",
+          "/products/p7-t.png"
+        ]
+      }
+    ],
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "material": "Breathable mesh + responsive foam",
+    "features": [
+      "Lightweight foam midsole",
+      "Reinforced heel support",
+      "Breathable engineered upper"
+    ],
+    "description": "The Horizon 7 blends premium materials with everyday performance. Engineered for sports, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "reebok-7",
+    "name": "Flux Knit 2",
+    "brand": "reebok",
+    "brandName": "Reebok",
+    "officialUrl": "https://reebok.abfrl.in/",
+    "category": "basketball",
+    "gender": "men",
+    "price": 9999,
+    "originalPrice": null,
+    "rating": 4,
+    "reviews": 673,
+    "badge": null,
+    "image": "/products/p8.png",
+    "colors": [
+      {
+        "name": "Teal",
+        "hex": "#2f8f8a",
+        "img": "/products/p8.png",
+        "imgs": [
+          "/products/p8.png",
+          "/products/p8-b.png",
+          "/products/p8-t.png"
+        ]
+      }
+    ],
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "material": "Engineered knit + rubber outsole",
+    "features": [
+      "Breathable engineered upper",
+      "Lightweight foam midsole",
+      "Reinforced heel support"
+    ],
+    "description": "The Flux Knit 2 blends premium materials with everyday performance. Engineered for basketball, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "converse-8",
+    "name": "Apex 5",
+    "brand": "converse",
+    "brandName": "Converse",
+    "officialUrl": "https://converse.in/",
+    "category": "tennis",
+    "gender": "women",
+    "price": 14999,
+    "originalPrice": null,
+    "rating": 4.3,
+    "reviews": 42,
+    "badge": "Trending",
+    "image": "/products/p9.png",
+    "colors": [
+      {
+        "name": "Jet Black",
+        "hex": "#1a1a1a",
+        "img": "/products/p9.png",
+        "imgs": [
+          "/products/p9.png",
+          "/products/p9-b.png",
+          "/products/p9-t.png"
+        ]
+      }
+    ],
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "material": "Engineered knit + rubber outsole",
+    "features": [
+      "Responsive energy-return cushioning",
+      "Durable high-traction outsole",
+      "Padded collar for lock-in comfort"
+    ],
+    "description": "The Apex 5 blends premium materials with everyday performance. Engineered for tennis, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "vans-9",
+    "name": "Drift 1",
+    "brand": "vans",
+    "brandName": "Vans",
+    "officialUrl": "https://www.vans.com/",
+    "category": "basketball",
+    "gender": "men",
+    "price": 13999,
+    "originalPrice": 16499,
+    "rating": 4.9,
+    "reviews": 1043,
+    "badge": "Sale",
+    "image": "/products/p10.png",
+    "colors": [
+      {
+        "name": "Olive Sand",
+        "hex": "#6b6a3a",
+        "img": "/products/p10.png",
+        "imgs": [
+          "/products/p10.png",
+          "/products/p10-b.png",
+          "/products/p10-t.png"
+        ]
+      }
+    ],
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "material": "Full-grain leather + rubber",
+    "features": [
+      "Reinforced heel support",
+      "Breathable engineered upper",
+      "Lightweight foam midsole"
+    ],
+    "description": "The Drift 1 blends premium materials with everyday performance. Engineered for basketball, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "fila-10",
+    "name": "Everstep 2",
+    "brand": "fila",
+    "brandName": "FILA",
+    "officialUrl": "https://www.fila.com/",
+    "category": "comfort",
+    "gender": "women",
+    "price": 9999,
+    "originalPrice": 11499,
+    "rating": 4.1,
+    "reviews": 446,
+    "badge": "Sale",
+    "image": "/products/d1.png",
+    "colors": [
+      {
+        "name": "Stone Grey",
+        "hex": "#9b9790",
+        "img": "/products/d1.png",
+        "imgs": [
+          "/products/d1.png"
+        ]
+      }
+    ],
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "material": "Premium suede + EVA foam",
+    "features": [
+      "Durable high-traction outsole",
+      "Padded collar for lock-in comfort",
+      "Responsive energy-return cushioning"
+    ],
+    "description": "The Everstep 2 blends premium materials with everyday performance. Engineered for comfort, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "nike-11",
+    "name": "Glide Pro 3",
+    "brand": "nike",
+    "brandName": "Nike",
+    "officialUrl": "https://www.nike.com/in/",
+    "category": "casual-sneakers",
+    "gender": "men",
+    "price": 8999,
+    "originalPrice": 10999,
+    "rating": 4.6,
+    "reviews": 1146,
+    "badge": "Sale",
+    "image": "/products/d2.png",
+    "colors": [
+      {
+        "name": "Onyx",
+        "hex": "#151515",
+        "img": "/products/d2.png",
+        "imgs": [
+          "/products/d2.png"
+        ]
+      }
+    ],
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "material": "Breathable mesh + responsive foam",
+    "features": [
+      "Lightweight foam midsole",
+      "Reinforced heel support",
+      "Breathable engineered upper"
+    ],
+    "description": "The Glide Pro 3 blends premium materials with everyday performance. Engineered for casual sneakers, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "adidas-12",
+    "name": "Ridge 2",
+    "brand": "adidas",
+    "brandName": "Adidas",
+    "officialUrl": "https://www.adidas.co.in/",
+    "category": "slip-on",
+    "gender": "women",
+    "price": 11999,
+    "originalPrice": null,
+    "rating": 4.5,
+    "reviews": 1206,
+    "badge": "New",
+    "image": "/products/d3.png",
+    "colors": [
+      {
+        "name": "Burgundy",
+        "hex": "#6e2b36",
+        "img": "/products/d3.png",
+        "imgs": [
+          "/products/d3.png"
+        ]
+      }
+    ],
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "material": "Full-grain leather + rubber",
+    "features": [
+      "Reinforced heel support",
+      "Breathable engineered upper",
+      "Lightweight foam midsole"
+    ],
+    "description": "The Ridge 2 blends premium materials with everyday performance. Engineered for slip on, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "puma-13",
+    "name": "Cadence 2",
+    "brand": "puma",
+    "brandName": "Puma",
+    "officialUrl": "https://in.puma.com/",
+    "category": "running",
+    "gender": "men",
+    "price": 14999,
+    "originalPrice": null,
+    "rating": 3.8,
+    "reviews": 179,
+    "badge": "Bestseller",
+    "image": "/products/d4.png",
+    "colors": [
+      {
+        "name": "Ivory Canvas",
+        "hex": "#efece4",
+        "img": "/products/d4.png",
+        "imgs": [
+          "/products/d4.png"
+        ]
+      }
+    ],
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "material": "Full-grain leather + rubber",
+    "features": [
+      "Reinforced heel support",
+      "Breathable engineered upper",
+      "Lightweight foam midsole"
+    ],
+    "description": "The Cadence 2 blends premium materials with everyday performance. Engineered for running, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "new-balance-14",
+    "name": "Stratus 3",
+    "brand": "new-balance",
+    "brandName": "New Balance",
+    "officialUrl": "https://www.newbalance.com/",
+    "category": "sports",
+    "gender": "women",
+    "price": 14999,
+    "originalPrice": 16999,
+    "rating": 4.8,
+    "reviews": 889,
+    "badge": "Sale",
+    "image": "/products/d5.png",
+    "colors": [
+      {
+        "name": "Forest Trail",
+        "hex": "#3f6b43",
+        "img": "/products/d5.png",
+        "imgs": [
+          "/products/d5.png"
+        ]
+      }
+    ],
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "material": "Breathable mesh + responsive foam",
+    "features": [
+      "Lightweight foam midsole",
+      "Reinforced heel support",
+      "Breathable engineered upper"
+    ],
+    "description": "The Stratus 3 blends premium materials with everyday performance. Engineered for sports, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "asics-15",
+    "name": "Vantage 3",
+    "brand": "asics",
+    "brandName": "ASICS",
+    "officialUrl": "https://www.asics.com/in/en-in/",
+    "category": "slip-on",
+    "gender": "men",
+    "price": 6999,
+    "originalPrice": 8999,
+    "rating": 4.2,
+    "reviews": 271,
+    "badge": "Sale",
+    "image": "/products/d6.png",
+    "colors": [
+      {
+        "name": "Court Navy",
+        "hex": "#26324f",
+        "img": "/products/d6.png",
+        "imgs": [
+          "/products/d6.png"
+        ]
+      }
+    ],
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "material": "Breathable mesh + responsive foam",
+    "features": [
+      "Lightweight foam midsole",
+      "Reinforced heel support",
+      "Breathable engineered upper"
+    ],
+    "description": "The Vantage 3 blends premium materials with everyday performance. Engineered for slip on, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "skechers-16",
+    "name": "Kinetic 5",
+    "brand": "skechers",
+    "brandName": "Skechers",
+    "officialUrl": "https://www.skechers.in/",
+    "category": "low-top",
+    "gender": "women",
+    "price": 10999,
+    "originalPrice": null,
+    "rating": 4.1,
+    "reviews": 326,
+    "badge": "New",
+    "image": "/products/d7.png",
+    "colors": [
+      {
+        "name": "Charcoal Knit",
+        "hex": "#40434a",
+        "img": "/products/d7.png",
+        "imgs": [
+          "/products/d7.png"
+        ]
+      }
+    ],
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "material": "Full-grain leather + rubber",
+    "features": [
+      "Reinforced heel support",
+      "Breathable engineered upper",
+      "Lightweight foam midsole"
+    ],
+    "description": "The Kinetic 5 blends premium materials with everyday performance. Engineered for low top, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "reebok-17",
+    "name": "Nimbus 1",
+    "brand": "reebok",
+    "brandName": "Reebok",
+    "officialUrl": "https://reebok.abfrl.in/",
+    "category": "comfort",
+    "gender": "men",
+    "price": 6999,
+    "originalPrice": null,
+    "rating": 4.2,
+    "reviews": 223,
+    "badge": "Trending",
+    "image": "/products/d8.png",
+    "colors": [
+      {
+        "name": "Heather Grey",
+        "hex": "#a9a6a0",
+        "img": "/products/d8.png",
+        "imgs": [
+          "/products/d8.png"
+        ]
+      }
+    ],
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "material": "Full-grain leather + rubber",
+    "features": [
+      "Padded collar for lock-in comfort",
+      "Responsive energy-return cushioning",
+      "Durable high-traction outsole"
+    ],
+    "description": "The Nimbus 1 blends premium materials with everyday performance. Engineered for comfort, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "converse-18",
+    "name": "Trailblaze 7",
+    "brand": "converse",
+    "brandName": "Converse",
+    "officialUrl": "https://converse.in/",
+    "category": "training",
+    "gender": "women",
+    "price": 8999,
+    "originalPrice": null,
+    "rating": 3.8,
+    "reviews": 369,
+    "badge": "Bestseller",
+    "image": "/products/d9.png",
+    "colors": [
+      {
+        "name": "Cream Tan",
+        "hex": "#cdb79a",
+        "img": "/products/d9.png",
+        "imgs": [
+          "/products/d9.png"
+        ]
+      }
+    ],
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "material": "Breathable mesh + responsive foam",
+    "features": [
+      "Padded collar for lock-in comfort",
+      "Responsive energy-return cushioning",
+      "Durable high-traction outsole"
+    ],
+    "description": "The Trailblaze 7 blends premium materials with everyday performance. Engineered for training, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "vans-19",
+    "name": "Court Classic 4",
+    "brand": "vans",
+    "brandName": "Vans",
+    "officialUrl": "https://www.vans.com/",
+    "category": "slip-on",
+    "gender": "men",
+    "price": 11999,
+    "originalPrice": 14499,
+    "rating": 4.5,
+    "reviews": 189,
+    "badge": "Sale",
+    "image": "/products/d10.png",
+    "colors": [
+      {
+        "name": "Desert Sand",
+        "hex": "#cdbb9a",
+        "img": "/products/d10.png",
+        "imgs": [
+          "/products/d10.png"
+        ]
+      }
+    ],
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "material": "Full-grain leather + rubber",
+    "features": [
+      "Padded collar for lock-in comfort",
+      "Responsive energy-return cushioning",
+      "Durable high-traction outsole"
+    ],
+    "description": "The Court Classic 4 blends premium materials with everyday performance. Engineered for slip on, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "fila-20",
+    "name": "Meridian 9",
+    "brand": "fila",
+    "brandName": "FILA",
+    "officialUrl": "https://www.fila.com/",
+    "category": "slip-on",
+    "gender": "women",
+    "price": 14999,
+    "originalPrice": null,
+    "rating": 4.1,
+    "reviews": 647,
+    "badge": null,
+    "image": "/products/d11.png",
+    "colors": [
+      {
+        "name": "Volt Blue",
+        "hex": "#2f5bd0",
+        "img": "/products/d11.png",
+        "imgs": [
+          "/products/d11.png"
+        ]
+      }
+    ],
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "material": "Engineered knit + rubber outsole",
+    "features": [
+      "Responsive energy-return cushioning",
+      "Durable high-traction outsole",
+      "Padded collar for lock-in comfort"
+    ],
+    "description": "The Meridian 9 blends premium materials with everyday performance. Engineered for slip on, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "nike-21",
+    "name": "Zephyr 7",
+    "brand": "nike",
+    "brandName": "Nike",
+    "officialUrl": "https://www.nike.com/in/",
+    "category": "hiking",
+    "gender": "men",
+    "price": 11999,
+    "originalPrice": 12999,
+    "rating": 4,
+    "reviews": 1119,
+    "badge": "Sale",
+    "image": "/products/d12.png",
+    "colors": [
+      {
+        "name": "Gum Black",
+        "hex": "#2a2a2a",
+        "img": "/products/d12.png",
+        "imgs": [
+          "/products/d12.png"
+        ]
+      }
+    ],
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "material": "Engineered knit + rubber outsole",
+    "features": [
+      "Responsive energy-return cushioning",
+      "Durable high-traction outsole",
+      "Padded collar for lock-in comfort"
+    ],
+    "description": "The Zephyr 7 blends premium materials with everyday performance. Engineered for hiking, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "adidas-22",
+    "name": "Pacer 2",
+    "brand": "adidas",
+    "brandName": "Adidas",
+    "officialUrl": "https://www.adidas.co.in/",
+    "category": "walking",
+    "gender": "women",
+    "price": 9999,
+    "originalPrice": null,
+    "rating": 4.9,
+    "reviews": 1140,
+    "badge": "New",
+    "image": "/products/d18.png",
+    "colors": [
+      {
+        "name": "Cognac",
+        "hex": "#8a5a33",
+        "img": "/products/d18.png",
+        "imgs": [
+          "/products/d18.png"
+        ]
+      }
+    ],
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "material": "Premium suede + EVA foam",
+    "features": [
+      "Durable high-traction outsole",
+      "Padded collar for lock-in comfort",
+      "Responsive energy-return cushioning"
+    ],
+    "description": "The Pacer 2 blends premium materials with everyday performance. Engineered for walking, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "puma-23",
+    "name": "Summit 6",
+    "brand": "puma",
+    "brandName": "Puma",
+    "officialUrl": "https://in.puma.com/",
+    "category": "school",
+    "gender": "men",
+    "price": 7999,
+    "originalPrice": null,
+    "rating": 4.4,
+    "reviews": 861,
+    "badge": "Bestseller",
+    "image": "/products/d19.png",
+    "colors": [
+      {
+        "name": "Frost White",
+        "hex": "#eef0f2",
+        "img": "/products/d19.png",
+        "imgs": [
+          "/products/d19.png"
+        ]
+      }
+    ],
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "material": "Engineered knit + rubber outsole",
+    "features": [
+      "Breathable engineered upper",
+      "Lightweight foam midsole",
+      "Reinforced heel support"
+    ],
+    "description": "The Summit 6 blends premium materials with everyday performance. Engineered for school, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "new-balance-24",
+    "name": "Breeze 6",
+    "brand": "new-balance",
+    "brandName": "New Balance",
+    "officialUrl": "https://www.newbalance.com/",
+    "category": "training",
+    "gender": "women",
+    "price": 8999,
+    "originalPrice": 10999,
+    "rating": 4.4,
+    "reviews": 1107,
+    "badge": "Sale",
+    "image": "/products/d20.png",
+    "colors": [
+      {
+        "name": "Shadow Black",
+        "hex": "#1c1c1c",
+        "img": "/products/d20.png",
+        "imgs": [
+          "/products/d20.png"
+        ]
+      }
+    ],
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "material": "Breathable mesh + responsive foam",
+    "features": [
+      "Lightweight foam midsole",
+      "Reinforced heel support",
+      "Breathable engineered upper"
+    ],
+    "description": "The Breeze 6 blends premium materials with everyday performance. Engineered for training, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "asics-25",
+    "name": "Rove 9",
+    "brand": "asics",
+    "brandName": "ASICS",
+    "officialUrl": "https://www.asics.com/in/en-in/",
+    "category": "slip-on",
+    "gender": "men",
+    "price": 12999,
+    "originalPrice": null,
+    "rating": 4.8,
+    "reviews": 323,
+    "badge": "New",
+    "image": "/products/d21.png",
+    "colors": [
+      {
+        "name": "Olive Trail",
+        "hex": "#6b7245",
+        "img": "/products/d21.png",
+        "imgs": [
+          "/products/d21.png"
+        ]
+      }
+    ],
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "material": "Breathable mesh + responsive foam",
+    "features": [
+      "Lightweight foam midsole",
+      "Reinforced heel support",
+      "Breathable engineered upper"
+    ],
+    "description": "The Rove 9 blends premium materials with everyday performance. Engineered for slip on, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "skechers-26",
+    "name": "Dash 3",
+    "brand": "skechers",
+    "brandName": "Skechers",
+    "officialUrl": "https://www.skechers.in/",
+    "category": "high-top",
+    "gender": "women",
+    "price": 5999,
+    "originalPrice": null,
+    "rating": 4,
+    "reviews": 1087,
+    "badge": null,
+    "image": "/products/d22.png",
+    "colors": [
+      {
+        "name": "Electric Blue",
+        "hex": "#2f5bd0",
+        "img": "/products/d22.png",
+        "imgs": [
+          "/products/d22.png"
+        ]
+      }
+    ],
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "material": "Premium suede + EVA foam",
+    "features": [
+      "Durable high-traction outsole",
+      "Padded collar for lock-in comfort",
+      "Responsive energy-return cushioning"
+    ],
+    "description": "The Dash 3 blends premium materials with everyday performance. Engineered for high top, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "reebok-27",
+    "name": "Astra 7",
+    "brand": "reebok",
+    "brandName": "Reebok",
+    "officialUrl": "https://reebok.abfrl.in/",
+    "category": "comfort",
+    "gender": "men",
+    "price": 7999,
+    "originalPrice": 8999,
+    "rating": 3.9,
+    "reviews": 1212,
+    "badge": "Sale",
+    "image": "/products/d23.png",
+    "colors": [
+      {
+        "name": "Ash Suede",
+        "hex": "#a7a39c",
+        "img": "/products/d23.png",
+        "imgs": [
+          "/products/d23.png"
+        ]
+      }
+    ],
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "material": "Engineered knit + rubber outsole",
+    "features": [
+      "Responsive energy-return cushioning",
+      "Durable high-traction outsole",
+      "Padded collar for lock-in comfort"
+    ],
+    "description": "The Astra 7 blends premium materials with everyday performance. Engineered for comfort, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "converse-28",
+    "name": "Velocity 1",
+    "brand": "converse",
+    "brandName": "Converse",
+    "officialUrl": "https://converse.in/",
+    "category": "training",
+    "gender": "women",
+    "price": 10999,
+    "originalPrice": null,
+    "rating": 4.7,
+    "reviews": 699,
+    "badge": "Trending",
+    "image": "/products/d24.png",
+    "colors": [
+      {
+        "name": "Burgundy Hi",
+        "hex": "#6e2b36",
+        "img": "/products/d24.png",
+        "imgs": [
+          "/products/d24.png"
+        ]
+      }
+    ],
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "material": "Premium suede + EVA foam",
+    "features": [
+      "Durable high-traction outsole",
+      "Padded collar for lock-in comfort",
+      "Responsive energy-return cushioning"
+    ],
+    "description": "The Velocity 1 blends premium materials with everyday performance. Engineered for training, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "vans-29",
+    "name": "Cloud Strider 5",
+    "brand": "vans",
+    "brandName": "Vans",
+    "officialUrl": "https://www.vans.com/",
+    "category": "hiking",
+    "gender": "women",
+    "price": 3999,
+    "originalPrice": 4999,
+    "rating": 4.6,
+    "reviews": 741,
+    "badge": "Sale",
+    "image": "/products/d25.png",
+    "colors": [
+      {
+        "name": "Blush Rose",
+        "hex": "#e7b7b0",
+        "img": "/products/d25.png",
+        "imgs": [
+          "/products/d25.png"
+        ]
+      }
+    ],
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "material": "Engineered knit + rubber outsole",
+    "features": [
+      "Breathable engineered upper",
+      "Lightweight foam midsole",
+      "Reinforced heel support"
+    ],
+    "description": "The Cloud Strider 5 blends premium materials with everyday performance. Engineered for hiking, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "fila-30",
+    "name": "Aero Pulse 4",
+    "brand": "fila",
+    "brandName": "FILA",
+    "officialUrl": "https://www.fila.com/",
+    "category": "sports",
+    "gender": "women",
+    "price": 3999,
+    "originalPrice": null,
+    "rating": 3.8,
+    "reviews": 757,
+    "badge": "Bestseller",
+    "image": "/products/d26.png",
+    "colors": [
+      {
+        "name": "Lilac Knit",
+        "hex": "#b9a7d6",
+        "img": "/products/d26.png",
+        "imgs": [
+          "/products/d26.png"
+        ]
+      }
+    ],
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "material": "Engineered knit + rubber outsole",
+    "features": [
+      "Responsive energy-return cushioning",
+      "Durable high-traction outsole",
+      "Padded collar for lock-in comfort"
+    ],
+    "description": "The Aero Pulse 4 blends premium materials with everyday performance. Engineered for sports, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "nike-31",
+    "name": "Terra Trail 7",
+    "brand": "nike",
+    "brandName": "Nike",
+    "officialUrl": "https://www.nike.com/in/",
+    "category": "lifestyle",
+    "gender": "women",
+    "price": 9999,
+    "originalPrice": null,
+    "rating": 4.7,
+    "reviews": 432,
+    "badge": "Trending",
+    "image": "/products/d27.png",
+    "colors": [
+      {
+        "name": "Rose Court",
+        "hex": "#e8d6c5",
+        "img": "/products/d27.png",
+        "imgs": [
+          "/products/d27.png"
+        ]
+      }
+    ],
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "material": "Full-grain leather + rubber",
+    "features": [
+      "Padded collar for lock-in comfort",
+      "Responsive energy-return cushioning",
+      "Durable high-traction outsole"
+    ],
+    "description": "The Terra Trail 7 blends premium materials with everyday performance. Engineered for lifestyle, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "adidas-32",
+    "name": "Momentum 5",
+    "brand": "adidas",
+    "brandName": "Adidas",
+    "officialUrl": "https://www.adidas.co.in/",
+    "category": "running",
+    "gender": "women",
+    "price": 7999,
+    "originalPrice": null,
+    "rating": 4.1,
+    "reviews": 646,
+    "badge": "Trending",
+    "image": "/products/d28.png",
+    "colors": [
+      {
+        "name": "Mint Slip",
+        "hex": "#a9d6c2",
+        "img": "/products/d28.png",
+        "imgs": [
+          "/products/d28.png"
+        ]
+      }
+    ],
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "material": "Premium suede + EVA foam",
+    "features": [
+      "Durable high-traction outsole",
+      "Padded collar for lock-in comfort",
+      "Responsive energy-return cushioning"
+    ],
+    "description": "The Momentum 5 blends premium materials with everyday performance. Engineered for running, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "puma-33",
+    "name": "Horizon 1",
+    "brand": "puma",
+    "brandName": "Puma",
+    "officialUrl": "https://in.puma.com/",
+    "category": "low-top",
+    "gender": "men",
+    "price": 12999,
+    "originalPrice": null,
+    "rating": 4.9,
+    "reviews": 1202,
+    "badge": "New",
+    "image": "/products/d29.png",
+    "colors": [
+      {
+        "name": "Trail Blaze",
+        "hex": "#26324f",
+        "img": "/products/d29.png",
+        "imgs": [
+          "/products/d29.png"
+        ]
+      }
+    ],
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "material": "Premium suede + EVA foam",
+    "features": [
+      "Breathable engineered upper",
+      "Lightweight foam midsole",
+      "Reinforced heel support"
+    ],
+    "description": "The Horizon 1 blends premium materials with everyday performance. Engineered for low top, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "new-balance-34",
+    "name": "Flux Knit 2",
+    "brand": "new-balance",
+    "brandName": "New Balance",
+    "officialUrl": "https://www.newbalance.com/",
+    "category": "low-top",
+    "gender": "men",
+    "price": 7999,
+    "originalPrice": null,
+    "rating": 4.7,
+    "reviews": 202,
+    "badge": "Trending",
+    "image": "/products/d30.png",
+    "colors": [
+      {
+        "name": "Clean White",
+        "hex": "#f2f1ee",
+        "img": "/products/d30.png",
+        "imgs": [
+          "/products/d30.png"
+        ]
+      }
+    ],
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "material": "Full-grain leather + rubber",
+    "features": [
+      "Reinforced heel support",
+      "Breathable engineered upper",
+      "Lightweight foam midsole"
+    ],
+    "description": "The Flux Knit 2 blends premium materials with everyday performance. Engineered for low top, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "asics-35",
+    "name": "Apex 6",
+    "brand": "asics",
+    "brandName": "ASICS",
+    "officialUrl": "https://www.asics.com/in/en-in/",
+    "category": "training",
+    "gender": "men",
+    "price": 13999,
+    "originalPrice": null,
+    "rating": 4.9,
+    "reviews": 433,
+    "badge": "Trending",
+    "image": "/products/d31.png",
+    "colors": [
+      {
+        "name": "Grey Trainer",
+        "hex": "#6e7076",
+        "img": "/products/d31.png",
+        "imgs": [
+          "/products/d31.png"
+        ]
+      }
+    ],
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "material": "Premium suede + EVA foam",
+    "features": [
+      "Breathable engineered upper",
+      "Lightweight foam midsole",
+      "Reinforced heel support"
+    ],
+    "description": "The Apex 6 blends premium materials with everyday performance. Engineered for training, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "skechers-36",
+    "name": "Drift 2",
+    "brand": "skechers",
+    "brandName": "Skechers",
+    "officialUrl": "https://www.skechers.in/",
+    "category": "school",
+    "gender": "men",
+    "price": 11999,
+    "originalPrice": 12999,
+    "rating": 3.8,
+    "reviews": 903,
+    "badge": "Sale",
+    "image": "/products/d32.png",
+    "colors": [
+      {
+        "name": "Tan Chukka",
+        "hex": "#b08a5c",
+        "img": "/products/d32.png",
+        "imgs": [
+          "/products/d32.png"
+        ]
+      }
+    ],
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "material": "Engineered knit + rubber outsole",
+    "features": [
+      "Responsive energy-return cushioning",
+      "Durable high-traction outsole",
+      "Padded collar for lock-in comfort"
+    ],
+    "description": "The Drift 2 blends premium materials with everyday performance. Engineered for school, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "reebok-37",
+    "name": "Everstep 6",
+    "brand": "reebok",
+    "brandName": "Reebok",
+    "officialUrl": "https://reebok.abfrl.in/",
+    "category": "school",
+    "gender": "kids",
+    "price": 5999,
+    "originalPrice": 8499,
+    "rating": 4.3,
+    "reviews": 999,
+    "badge": "Sale",
+    "image": "/products/d13.png",
+    "colors": [
+      {
+        "name": "Rocket Red",
+        "hex": "#d23b36",
+        "img": "/products/d13.png",
+        "imgs": [
+          "/products/d13.png"
+        ]
+      }
+    ],
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "material": "Full-grain leather + rubber",
+    "features": [
+      "Reinforced heel support",
+      "Breathable engineered upper",
+      "Lightweight foam midsole"
+    ],
+    "description": "The Everstep 6 blends premium materials with everyday performance. Engineered for school, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "converse-38",
+    "name": "Glide Pro 4",
+    "brand": "converse",
+    "brandName": "Converse",
+    "officialUrl": "https://converse.in/",
+    "category": "running",
+    "gender": "kids",
+    "price": 14999,
+    "originalPrice": 16499,
+    "rating": 4.4,
+    "reviews": 42,
+    "badge": "Sale",
+    "image": "/products/d14.png",
+    "colors": [
+      {
+        "name": "Sky Blue",
+        "hex": "#5aa6e0",
+        "img": "/products/d14.png",
+        "imgs": [
+          "/products/d14.png"
+        ]
+      }
+    ],
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "material": "Premium suede + EVA foam",
+    "features": [
+      "Durable high-traction outsole",
+      "Padded collar for lock-in comfort",
+      "Responsive energy-return cushioning"
+    ],
+    "description": "The Glide Pro 4 blends premium materials with everyday performance. Engineered for running, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "vans-39",
+    "name": "Ridge 2",
+    "brand": "vans",
+    "brandName": "Vans",
+    "officialUrl": "https://www.vans.com/",
+    "category": "school",
+    "gender": "kids",
+    "price": 7999,
+    "originalPrice": null,
+    "rating": 3.8,
+    "reviews": 286,
+    "badge": "Trending",
+    "image": "/products/d15.png",
+    "colors": [
+      {
+        "name": "Blossom Pink",
+        "hex": "#e08bb0",
+        "img": "/products/d15.png",
+        "imgs": [
+          "/products/d15.png"
+        ]
+      }
+    ],
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "material": "Engineered knit + rubber outsole",
+    "features": [
+      "Breathable engineered upper",
+      "Lightweight foam midsole",
+      "Reinforced heel support"
+    ],
+    "description": "The Ridge 2 blends premium materials with everyday performance. Engineered for school, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "fila-40",
+    "name": "Cadence 4",
+    "brand": "fila",
+    "brandName": "FILA",
+    "officialUrl": "https://www.fila.com/",
+    "category": "school",
+    "gender": "kids",
+    "price": 4999,
+    "originalPrice": 6999,
+    "rating": 4.5,
+    "reviews": 896,
+    "badge": "Sale",
+    "image": "/products/d16.png",
+    "colors": [
+      {
+        "name": "Sunny Yellow",
+        "hex": "#e0c04f",
+        "img": "/products/d16.png",
+        "imgs": [
+          "/products/d16.png"
+        ]
+      }
+    ],
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "material": "Breathable mesh + responsive foam",
+    "features": [
+      "Padded collar for lock-in comfort",
+      "Responsive energy-return cushioning",
+      "Durable high-traction outsole"
+    ],
+    "description": "The Cadence 4 blends premium materials with everyday performance. Engineered for school, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "nike-41",
+    "name": "Stratus 8",
+    "brand": "nike",
+    "brandName": "Nike",
+    "officialUrl": "https://www.nike.com/in/",
+    "category": "sports",
+    "gender": "kids",
+    "price": 14999,
+    "originalPrice": null,
+    "rating": 4.8,
+    "reviews": 1094,
+    "badge": "Bestseller",
+    "image": "/products/d17.png",
+    "colors": [
+      {
+        "name": "Meadow Green",
+        "hex": "#3f7a4f",
+        "img": "/products/d17.png",
+        "imgs": [
+          "/products/d17.png"
+        ]
+      }
+    ],
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "material": "Engineered knit + rubber outsole",
+    "features": [
+      "Responsive energy-return cushioning",
+      "Durable high-traction outsole",
+      "Padded collar for lock-in comfort"
+    ],
+    "description": "The Stratus 8 blends premium materials with everyday performance. Engineered for sports, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "adidas-42",
+    "name": "Vantage 6",
+    "brand": "adidas",
+    "brandName": "Adidas",
+    "officialUrl": "https://www.adidas.co.in/",
+    "category": "school",
+    "gender": "kids",
+    "price": 4999,
+    "originalPrice": 6499,
+    "rating": 4.6,
+    "reviews": 782,
+    "badge": "Sale",
+    "image": "/products/d33.png",
+    "colors": [
+      {
+        "name": "Teal Dash",
+        "hex": "#1f9e8a",
+        "img": "/products/d33.png",
+        "imgs": [
+          "/products/d33.png"
+        ]
+      }
+    ],
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "material": "Premium suede + EVA foam",
+    "features": [
+      "Breathable engineered upper",
+      "Lightweight foam midsole",
+      "Reinforced heel support"
+    ],
+    "description": "The Vantage 6 blends premium materials with everyday performance. Engineered for school, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "puma-43",
+    "name": "Kinetic 7",
+    "brand": "puma",
+    "brandName": "Puma",
+    "officialUrl": "https://in.puma.com/",
+    "category": "casual-sneakers",
+    "gender": "kids",
+    "price": 13999,
+    "originalPrice": null,
+    "rating": 4.3,
+    "reviews": 633,
+    "badge": null,
+    "image": "/products/d34.png",
+    "colors": [
+      {
+        "name": "Purple Sparkle",
+        "hex": "#8a5ec7",
+        "img": "/products/d34.png",
+        "imgs": [
+          "/products/d34.png"
+        ]
+      }
+    ],
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "material": "Premium suede + EVA foam",
+    "features": [
+      "Breathable engineered upper",
+      "Lightweight foam midsole",
+      "Reinforced heel support"
+    ],
+    "description": "The Kinetic 7 blends premium materials with everyday performance. Engineered for casual sneakers, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "new-balance-44",
+    "name": "Nimbus 3",
+    "brand": "new-balance",
+    "brandName": "New Balance",
+    "officialUrl": "https://www.newbalance.com/",
+    "category": "sports",
+    "gender": "kids",
+    "price": 2999,
+    "originalPrice": null,
+    "rating": 4.9,
+    "reviews": 1039,
+    "badge": "New",
+    "image": "/products/d35.png",
+    "colors": [
+      {
+        "name": "Orange Flash",
+        "hex": "#e8752e",
+        "img": "/products/d35.png",
+        "imgs": [
+          "/products/d35.png"
+        ]
+      }
+    ],
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "material": "Breathable mesh + responsive foam",
+    "features": [
+      "Padded collar for lock-in comfort",
+      "Responsive energy-return cushioning",
+      "Durable high-traction outsole"
+    ],
+    "description": "The Nimbus 3 blends premium materials with everyday performance. Engineered for sports, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "asics-45",
+    "name": "Trailblaze 8",
+    "brand": "asics",
+    "brandName": "ASICS",
+    "officialUrl": "https://www.asics.com/in/en-in/",
+    "category": "running",
+    "gender": "kids",
+    "price": 2999,
+    "originalPrice": null,
+    "rating": 4.1,
+    "reviews": 1004,
+    "badge": null,
+    "image": "/products/d36.png",
+    "colors": [
+      {
+        "name": "Rainbow Pop",
+        "hex": "#dfe3e6",
+        "img": "/products/d36.png",
+        "imgs": [
+          "/products/d36.png"
+        ]
+      }
+    ],
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "material": "Premium suede + EVA foam",
+    "features": [
+      "Breathable engineered upper",
+      "Lightweight foam midsole",
+      "Reinforced heel support"
+    ],
+    "description": "The Trailblaze 8 blends premium materials with everyday performance. Engineered for running, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "converse-46",
+    "name": "Glide Pro 8",
+    "brand": "converse",
+    "brandName": "Converse",
+    "officialUrl": "https://converse.in/",
+    "category": "running",
+    "gender": "men",
+    "price": 11999,
+    "originalPrice": null,
+    "rating": 4.2,
+    "reviews": 464,
+    "badge": "New",
+    "image": "/products/d37.png",
+    "colors": [
+      {
+        "name": "Carbon Black",
+        "hex": "#15161a",
+        "img": "/products/d37.png",
+        "imgs": [
+          "/products/d37.png"
+        ]
+      }
+    ],
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "material": "Premium suede + EVA foam",
+    "features": [
+      "Breathable engineered upper",
+      "Lightweight foam midsole",
+      "Reinforced heel support"
+    ],
+    "description": "The Glide Pro 8 blends premium materials with everyday performance. Engineered for running, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "vans-47",
+    "name": "Ridge 1",
+    "brand": "vans",
+    "brandName": "Vans",
+    "officialUrl": "https://www.vans.com/",
+    "category": "training",
+    "gender": "men",
+    "price": 3999,
+    "originalPrice": null,
+    "rating": 4.7,
+    "reviews": 351,
+    "badge": "Bestseller",
+    "image": "/products/d38.png",
+    "colors": [
+      {
+        "name": "Slate Knit",
+        "hex": "#6b7078",
+        "img": "/products/d38.png",
+        "imgs": [
+          "/products/d38.png"
+        ]
+      }
+    ],
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "material": "Premium suede + EVA foam",
+    "features": [
+      "Durable high-traction outsole",
+      "Padded collar for lock-in comfort",
+      "Responsive energy-return cushioning"
+    ],
+    "description": "The Ridge 1 blends premium materials with everyday performance. Engineered for training, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "fila-48",
+    "name": "Cadence 4",
+    "brand": "fila",
+    "brandName": "FILA",
+    "officialUrl": "https://www.fila.com/",
+    "category": "running",
+    "gender": "men",
+    "price": 13999,
+    "originalPrice": null,
+    "rating": 3.9,
+    "reviews": 1122,
+    "badge": "Trending",
+    "image": "/products/d39.png",
+    "colors": [
+      {
+        "name": "Racing Red",
+        "hex": "#d8352c",
+        "img": "/products/d39.png",
+        "imgs": [
+          "/products/d39.png"
+        ]
+      }
+    ],
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "material": "Breathable mesh + responsive foam",
+    "features": [
+      "Lightweight foam midsole",
+      "Reinforced heel support",
+      "Breathable engineered upper"
+    ],
+    "description": "The Cadence 4 blends premium materials with everyday performance. Engineered for running, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "nike-49",
+    "name": "Stratus 9",
+    "brand": "nike",
+    "brandName": "Nike",
+    "officialUrl": "https://www.nike.com/in/",
+    "category": "hiking",
+    "gender": "men",
+    "price": 9999,
+    "originalPrice": 11999,
+    "rating": 4.5,
+    "reviews": 255,
+    "badge": "Sale",
+    "image": "/products/d40.png",
+    "colors": [
+      {
+        "name": "Forest Pro",
+        "hex": "#2f5d3a",
+        "img": "/products/d40.png",
+        "imgs": [
+          "/products/d40.png"
+        ]
+      }
+    ],
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "material": "Breathable mesh + responsive foam",
+    "features": [
+      "Padded collar for lock-in comfort",
+      "Responsive energy-return cushioning",
+      "Durable high-traction outsole"
+    ],
+    "description": "The Stratus 9 blends premium materials with everyday performance. Engineered for hiking, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "adidas-50",
+    "name": "Vantage 2",
+    "brand": "adidas",
+    "brandName": "Adidas",
+    "officialUrl": "https://www.adidas.co.in/",
+    "category": "running",
+    "gender": "men",
+    "price": 6999,
+    "originalPrice": 9499,
+    "rating": 3.8,
+    "reviews": 136,
+    "badge": "Sale",
+    "image": "/products/d41.png",
+    "colors": [
+      {
+        "name": "Steel Blue",
+        "hex": "#4a6b96",
+        "img": "/products/d41.png",
+        "imgs": [
+          "/products/d41.png"
+        ]
+      }
+    ],
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "material": "Full-grain leather + rubber",
+    "features": [
+      "Padded collar for lock-in comfort",
+      "Responsive energy-return cushioning",
+      "Durable high-traction outsole"
+    ],
+    "description": "The Vantage 2 blends premium materials with everyday performance. Engineered for running, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "puma-51",
+    "name": "Kinetic 9",
+    "brand": "puma",
+    "brandName": "Puma",
+    "officialUrl": "https://in.puma.com/",
+    "category": "casual-sneakers",
+    "gender": "men",
+    "price": 12999,
+    "originalPrice": null,
+    "rating": 4.2,
+    "reviews": 315,
+    "badge": "Trending",
+    "image": "/products/d42.png",
+    "colors": [
+      {
+        "name": "Sand Suede",
+        "hex": "#c7a070",
+        "img": "/products/d42.png",
+        "imgs": [
+          "/products/d42.png"
+        ]
+      }
+    ],
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "material": "Engineered knit + rubber outsole",
+    "features": [
+      "Responsive energy-return cushioning",
+      "Durable high-traction outsole",
+      "Padded collar for lock-in comfort"
+    ],
+    "description": "The Kinetic 9 blends premium materials with everyday performance. Engineered for casual sneakers, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "new-balance-52",
+    "name": "Nimbus 5",
+    "brand": "new-balance",
+    "brandName": "New Balance",
+    "officialUrl": "https://www.newbalance.com/",
+    "category": "tennis",
+    "gender": "men",
+    "price": 3999,
+    "originalPrice": 5499,
+    "rating": 4.8,
+    "reviews": 1238,
+    "badge": "Sale",
+    "image": "/products/d43.png",
+    "colors": [
+      {
+        "name": "Court Navy Pro",
+        "hex": "#26324f",
+        "img": "/products/d43.png",
+        "imgs": [
+          "/products/d43.png"
+        ]
+      }
+    ],
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "material": "Premium suede + EVA foam",
+    "features": [
+      "Breathable engineered upper",
+      "Lightweight foam midsole",
+      "Reinforced heel support"
+    ],
+    "description": "The Nimbus 5 blends premium materials with everyday performance. Engineered for tennis, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "asics-53",
+    "name": "Trailblaze 9",
+    "brand": "asics",
+    "brandName": "ASICS",
+    "officialUrl": "https://www.asics.com/in/en-in/",
+    "category": "sports",
+    "gender": "men",
+    "price": 11999,
+    "originalPrice": 14499,
+    "rating": 4.8,
+    "reviews": 217,
+    "badge": "Sale",
+    "image": "/products/d44.png",
+    "colors": [
+      {
+        "name": "Ember Sport",
+        "hex": "#d9632a",
+        "img": "/products/d44.png",
+        "imgs": [
+          "/products/d44.png"
+        ]
+      }
+    ],
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "material": "Full-grain leather + rubber",
+    "features": [
+      "Reinforced heel support",
+      "Breathable engineered upper",
+      "Lightweight foam midsole"
+    ],
+    "description": "The Trailblaze 9 blends premium materials with everyday performance. Engineered for sports, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "skechers-54",
+    "name": "Court Classic 9",
+    "brand": "skechers",
+    "brandName": "Skechers",
+    "officialUrl": "https://www.skechers.in/",
+    "category": "slip-on",
+    "gender": "men",
+    "price": 8999,
+    "originalPrice": null,
+    "rating": 4.5,
+    "reviews": 799,
+    "badge": "Bestseller",
+    "image": "/products/d45.png",
+    "colors": [
+      {
+        "name": "Charcoal Slip",
+        "hex": "#3a3d44",
+        "img": "/products/d45.png",
+        "imgs": [
+          "/products/d45.png"
+        ]
+      }
+    ],
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "material": "Breathable mesh + responsive foam",
+    "features": [
+      "Padded collar for lock-in comfort",
+      "Responsive energy-return cushioning",
+      "Durable high-traction outsole"
+    ],
+    "description": "The Court Classic 9 blends premium materials with everyday performance. Engineered for slip on, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "reebok-55",
+    "name": "Meridian 6",
+    "brand": "reebok",
+    "brandName": "Reebok",
+    "officialUrl": "https://reebok.abfrl.in/",
+    "category": "hiking",
+    "gender": "men",
+    "price": 11999,
+    "originalPrice": 12999,
+    "rating": 4.1,
+    "reviews": 1036,
+    "badge": "Sale",
+    "image": "/products/d46.png",
+    "colors": [
+      {
+        "name": "Khaki Hiker",
+        "hex": "#7c6f4a",
+        "img": "/products/d46.png",
+        "imgs": [
+          "/products/d46.png"
+        ]
+      }
+    ],
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "material": "Engineered knit + rubber outsole",
+    "features": [
+      "Responsive energy-return cushioning",
+      "Durable high-traction outsole",
+      "Padded collar for lock-in comfort"
+    ],
+    "description": "The Meridian 6 blends premium materials with everyday performance. Engineered for hiking, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "converse-56",
+    "name": "Zephyr 4",
+    "brand": "converse",
+    "brandName": "Converse",
+    "officialUrl": "https://converse.in/",
+    "category": "running",
+    "gender": "women",
+    "price": 7999,
+    "originalPrice": 8999,
+    "rating": 4.3,
+    "reviews": 62,
+    "badge": "Sale",
+    "image": "/products/d47.png",
+    "colors": [
+      {
+        "name": "Blush Runner",
+        "hex": "#e7b7b0",
+        "img": "/products/d47.png",
+        "imgs": [
+          "/products/d47.png"
+        ]
+      }
+    ],
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "material": "Engineered knit + rubber outsole",
+    "features": [
+      "Breathable engineered upper",
+      "Lightweight foam midsole",
+      "Reinforced heel support"
+    ],
+    "description": "The Zephyr 4 blends premium materials with everyday performance. Engineered for running, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "vans-57",
+    "name": "Pacer 1",
+    "brand": "vans",
+    "brandName": "Vans",
+    "officialUrl": "https://www.vans.com/",
+    "category": "lifestyle",
+    "gender": "women",
+    "price": 7999,
+    "originalPrice": null,
+    "rating": 4.3,
+    "reviews": 804,
+    "badge": "Bestseller",
+    "image": "/products/d48.png",
+    "colors": [
+      {
+        "name": "Lilac Cloud",
+        "hex": "#b9a7d6",
+        "img": "/products/d48.png",
+        "imgs": [
+          "/products/d48.png"
+        ]
+      }
+    ],
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "material": "Premium suede + EVA foam",
+    "features": [
+      "Durable high-traction outsole",
+      "Padded collar for lock-in comfort",
+      "Responsive energy-return cushioning"
+    ],
+    "description": "The Pacer 1 blends premium materials with everyday performance. Engineered for lifestyle, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "fila-58",
+    "name": "Summit 6",
+    "brand": "fila",
+    "brandName": "FILA",
+    "officialUrl": "https://www.fila.com/",
+    "category": "sports",
+    "gender": "women",
+    "price": 3999,
+    "originalPrice": 6499,
+    "rating": 4.2,
+    "reviews": 550,
+    "badge": "Sale",
+    "image": "/products/d49.png",
+    "colors": [
+      {
+        "name": "Coral Dash",
+        "hex": "#f08a7a",
+        "img": "/products/d49.png",
+        "imgs": [
+          "/products/d49.png"
+        ]
+      }
+    ],
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "material": "Full-grain leather + rubber",
+    "features": [
+      "Padded collar for lock-in comfort",
+      "Responsive energy-return cushioning",
+      "Durable high-traction outsole"
+    ],
+    "description": "The Summit 6 blends premium materials with everyday performance. Engineered for sports, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "nike-59",
+    "name": "Breeze 6",
+    "brand": "nike",
+    "brandName": "Nike",
+    "officialUrl": "https://www.nike.com/in/",
+    "category": "slip-on",
+    "gender": "women",
+    "price": 11999,
+    "originalPrice": 12999,
+    "rating": 4.5,
+    "reviews": 928,
+    "badge": "Sale",
+    "image": "/products/d50.png",
+    "colors": [
+      {
+        "name": "Mint Breeze",
+        "hex": "#a9d6c2",
+        "img": "/products/d50.png",
+        "imgs": [
+          "/products/d50.png"
+        ]
+      }
+    ],
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "material": "Engineered knit + rubber outsole",
+    "features": [
+      "Responsive energy-return cushioning",
+      "Durable high-traction outsole",
+      "Padded collar for lock-in comfort"
+    ],
+    "description": "The Breeze 6 blends premium materials with everyday performance. Engineered for slip on, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "adidas-60",
+    "name": "Rove 8",
+    "brand": "adidas",
+    "brandName": "Adidas",
+    "officialUrl": "https://www.adidas.co.in/",
+    "category": "tennis",
+    "gender": "women",
+    "price": 8999,
+    "originalPrice": 11499,
+    "rating": 4.1,
+    "reviews": 965,
+    "badge": "Sale",
+    "image": "/products/d51.png",
+    "colors": [
+      {
+        "name": "Pearl Court",
+        "hex": "#e4e6e2",
+        "img": "/products/d51.png",
+        "imgs": [
+          "/products/d51.png"
+        ]
+      }
+    ],
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "material": "Full-grain leather + rubber",
+    "features": [
+      "Reinforced heel support",
+      "Breathable engineered upper",
+      "Lightweight foam midsole"
+    ],
+    "description": "The Rove 8 blends premium materials with everyday performance. Engineered for tennis, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "puma-61",
+    "name": "Dash 9",
+    "brand": "puma",
+    "brandName": "Puma",
+    "officialUrl": "https://in.puma.com/",
+    "category": "running",
+    "gender": "women",
+    "price": 14999,
+    "originalPrice": 16499,
+    "rating": 4.2,
+    "reviews": 164,
+    "badge": "Sale",
+    "image": "/products/d52.png",
+    "colors": [
+      {
+        "name": "Sky Runner",
+        "hex": "#7fb6e6",
+        "img": "/products/d52.png",
+        "imgs": [
+          "/products/d52.png"
+        ]
+      }
+    ],
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "material": "Premium suede + EVA foam",
+    "features": [
+      "Durable high-traction outsole",
+      "Padded collar for lock-in comfort",
+      "Responsive energy-return cushioning"
+    ],
+    "description": "The Dash 9 blends premium materials with everyday performance. Engineered for running, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "new-balance-62",
+    "name": "Astra 7",
+    "brand": "new-balance",
+    "brandName": "New Balance",
+    "officialUrl": "https://www.newbalance.com/",
+    "category": "training",
+    "gender": "women",
+    "price": 9999,
+    "originalPrice": 11499,
+    "rating": 4.3,
+    "reviews": 1089,
+    "badge": "Sale",
+    "image": "/products/d53.png",
+    "colors": [
+      {
+        "name": "Peach Trainer",
+        "hex": "#f0c3a0",
+        "img": "/products/d53.png",
+        "imgs": [
+          "/products/d53.png"
+        ]
+      }
+    ],
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "material": "Premium suede + EVA foam",
+    "features": [
+      "Durable high-traction outsole",
+      "Padded collar for lock-in comfort",
+      "Responsive energy-return cushioning"
+    ],
+    "description": "The Astra 7 blends premium materials with everyday performance. Engineered for training, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "asics-63",
+    "name": "Velocity 1",
+    "brand": "asics",
+    "brandName": "ASICS",
+    "officialUrl": "https://www.asics.com/in/en-in/",
+    "category": "lifestyle",
+    "gender": "women",
+    "price": 7999,
+    "originalPrice": null,
+    "rating": 3.8,
+    "reviews": 511,
+    "badge": "New",
+    "image": "/products/d54.png",
+    "colors": [
+      {
+        "name": "Plum Luxe",
+        "hex": "#7a4a6b",
+        "img": "/products/d54.png",
+        "imgs": [
+          "/products/d54.png"
+        ]
+      }
+    ],
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "material": "Breathable mesh + responsive foam",
+    "features": [
+      "Padded collar for lock-in comfort",
+      "Responsive energy-return cushioning",
+      "Durable high-traction outsole"
+    ],
+    "description": "The Velocity 1 blends premium materials with everyday performance. Engineered for lifestyle, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "skechers-64",
+    "name": "Cloud Strider 8",
+    "brand": "skechers",
+    "brandName": "Skechers",
+    "officialUrl": "https://www.skechers.in/",
+    "category": "slip-on",
+    "gender": "women",
+    "price": 7999,
+    "originalPrice": 8999,
+    "rating": 4.4,
+    "reviews": 194,
+    "badge": "Sale",
+    "image": "/products/d55.png",
+    "colors": [
+      {
+        "name": "Nude Slip",
+        "hex": "#d8c5ad",
+        "img": "/products/d55.png",
+        "imgs": [
+          "/products/d55.png"
+        ]
+      }
+    ],
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "material": "Engineered knit + rubber outsole",
+    "features": [
+      "Responsive energy-return cushioning",
+      "Durable high-traction outsole",
+      "Padded collar for lock-in comfort"
+    ],
+    "description": "The Cloud Strider 8 blends premium materials with everyday performance. Engineered for slip on, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "reebok-65",
+    "name": "Aero Pulse 8",
+    "brand": "reebok",
+    "brandName": "Reebok",
+    "officialUrl": "https://reebok.abfrl.in/",
+    "category": "walking",
+    "gender": "women",
+    "price": 10999,
+    "originalPrice": null,
+    "rating": 4.3,
+    "reviews": 925,
+    "badge": null,
+    "image": "/products/d56.png",
+    "colors": [
+      {
+        "name": "Teal Walker",
+        "hex": "#2f8f8a",
+        "img": "/products/d56.png",
+        "imgs": [
+          "/products/d56.png"
+        ]
+      }
+    ],
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "material": "Engineered knit + rubber outsole",
+    "features": [
+      "Responsive energy-return cushioning",
+      "Durable high-traction outsole",
+      "Padded collar for lock-in comfort"
+    ],
+    "description": "The Aero Pulse 8 blends premium materials with everyday performance. Engineered for walking, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "converse-66",
+    "name": "Terra Trail 2",
+    "brand": "converse",
+    "brandName": "Converse",
+    "officialUrl": "https://converse.in/",
+    "category": "casual-sneakers",
+    "gender": "kids",
+    "price": 4999,
+    "originalPrice": null,
+    "rating": 4.7,
+    "reviews": 711,
+    "badge": null,
+    "image": "/products/d57.png",
+    "colors": [
+      {
+        "name": "Bubblegum",
+        "hex": "#ef5aa0",
+        "img": "/products/d57.png",
+        "imgs": [
+          "/products/d57.png"
+        ]
+      }
+    ],
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "material": "Engineered knit + rubber outsole",
+    "features": [
+      "Breathable engineered upper",
+      "Lightweight foam midsole",
+      "Reinforced heel support"
+    ],
+    "description": "The Terra Trail 2 blends premium materials with everyday performance. Engineered for casual sneakers, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "vans-67",
+    "name": "Momentum 6",
+    "brand": "vans",
+    "brandName": "Vans",
+    "officialUrl": "https://www.vans.com/",
+    "category": "sports",
+    "gender": "kids",
+    "price": 3999,
+    "originalPrice": null,
+    "rating": 4.2,
+    "reviews": 433,
+    "badge": "Bestseller",
+    "image": "/products/d58.png",
+    "colors": [
+      {
+        "name": "Electric Blue",
+        "hex": "#3a7fd8",
+        "img": "/products/d58.png",
+        "imgs": [
+          "/products/d58.png"
+        ]
+      }
+    ],
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "material": "Breathable mesh + responsive foam",
+    "features": [
+      "Lightweight foam midsole",
+      "Reinforced heel support",
+      "Breathable engineered upper"
+    ],
+    "description": "The Momentum 6 blends premium materials with everyday performance. Engineered for sports, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "fila-68",
+    "name": "Horizon 7",
+    "brand": "fila",
+    "brandName": "FILA",
+    "officialUrl": "https://www.fila.com/",
+    "category": "running",
+    "gender": "kids",
+    "price": 10999,
+    "originalPrice": 13499,
+    "rating": 4.1,
+    "reviews": 409,
+    "badge": "Sale",
+    "image": "/products/d59.png",
+    "colors": [
+      {
+        "name": "Lime Zap",
+        "hex": "#8fd13f",
+        "img": "/products/d59.png",
+        "imgs": [
+          "/products/d59.png"
+        ]
+      }
+    ],
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "material": "Full-grain leather + rubber",
+    "features": [
+      "Padded collar for lock-in comfort",
+      "Responsive energy-return cushioning",
+      "Durable high-traction outsole"
+    ],
+    "description": "The Horizon 7 blends premium materials with everyday performance. Engineered for running, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "nike-69",
+    "name": "Flux Knit 9",
+    "brand": "nike",
+    "brandName": "Nike",
+    "officialUrl": "https://www.nike.com/in/",
+    "category": "school",
+    "gender": "kids",
+    "price": 6999,
+    "originalPrice": null,
+    "rating": 4.4,
+    "reviews": 83,
+    "badge": null,
+    "image": "/products/d60.png",
+    "colors": [
+      {
+        "name": "Sunshine",
+        "hex": "#e8c33a",
+        "img": "/products/d60.png",
+        "imgs": [
+          "/products/d60.png"
+        ]
+      }
+    ],
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "material": "Breathable mesh + responsive foam",
+    "features": [
+      "Lightweight foam midsole",
+      "Reinforced heel support",
+      "Breathable engineered upper"
+    ],
+    "description": "The Flux Knit 9 blends premium materials with everyday performance. Engineered for school, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "adidas-70",
+    "name": "Apex 6",
+    "brand": "adidas",
+    "brandName": "Adidas",
+    "officialUrl": "https://www.adidas.co.in/",
+    "category": "comfort",
+    "gender": "kids",
+    "price": 5999,
+    "originalPrice": null,
+    "rating": 4.2,
+    "reviews": 782,
+    "badge": null,
+    "image": "/products/d61.png",
+    "colors": [
+      {
+        "name": "Grape Pop",
+        "hex": "#8a5ec7",
+        "img": "/products/d61.png",
+        "imgs": [
+          "/products/d61.png"
+        ]
+      }
+    ],
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "material": "Engineered knit + rubber outsole",
+    "features": [
+      "Responsive energy-return cushioning",
+      "Durable high-traction outsole",
+      "Padded collar for lock-in comfort"
+    ],
+    "description": "The Apex 6 blends premium materials with everyday performance. Engineered for comfort, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "puma-71",
+    "name": "Drift 5",
+    "brand": "puma",
+    "brandName": "Puma",
+    "officialUrl": "https://in.puma.com/",
+    "category": "sports",
+    "gender": "kids",
+    "price": 7999,
+    "originalPrice": 9499,
+    "rating": 3.8,
+    "reviews": 532,
+    "badge": "Sale",
+    "image": "/products/d62.png",
+    "colors": [
+      {
+        "name": "Fire Racer",
+        "hex": "#d8352c",
+        "img": "/products/d62.png",
+        "imgs": [
+          "/products/d62.png"
+        ]
+      }
+    ],
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "material": "Premium suede + EVA foam",
+    "features": [
+      "Durable high-traction outsole",
+      "Padded collar for lock-in comfort",
+      "Responsive energy-return cushioning"
+    ],
+    "description": "The Drift 5 blends premium materials with everyday performance. Engineered for sports, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "new-balance-72",
+    "name": "Everstep 1",
+    "brand": "new-balance",
+    "brandName": "New Balance",
+    "officialUrl": "https://www.newbalance.com/",
+    "category": "running",
+    "gender": "kids",
+    "price": 11999,
+    "originalPrice": 13999,
+    "rating": 4.9,
+    "reviews": 910,
+    "badge": "Sale",
+    "image": "/products/d63.png",
+    "colors": [
+      {
+        "name": "Aqua Splash",
+        "hex": "#4bc4d6",
+        "img": "/products/d63.png",
+        "imgs": [
+          "/products/d63.png"
+        ]
+      }
+    ],
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "material": "Breathable mesh + responsive foam",
+    "features": [
+      "Lightweight foam midsole",
+      "Reinforced heel support",
+      "Breathable engineered upper"
+    ],
+    "description": "The Everstep 1 blends premium materials with everyday performance. Engineered for running, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "asics-73",
+    "name": "Glide Pro 3",
+    "brand": "asics",
+    "brandName": "ASICS",
+    "officialUrl": "https://www.asics.com/in/en-in/",
+    "category": "casual-sneakers",
+    "gender": "kids",
+    "price": 14999,
+    "originalPrice": null,
+    "rating": 4.8,
+    "reviews": 1084,
+    "badge": "New",
+    "image": "/products/d64.png",
+    "colors": [
+      {
+        "name": "Rainbow Pop",
+        "hex": "#e3e6e9",
+        "img": "/products/d64.png",
+        "imgs": [
+          "/products/d64.png"
+        ]
+      }
+    ],
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "material": "Engineered knit + rubber outsole",
+    "features": [
+      "Responsive energy-return cushioning",
+      "Durable high-traction outsole",
+      "Padded collar for lock-in comfort"
+    ],
+    "description": "The Glide Pro 3 blends premium materials with everyday performance. Engineered for casual sneakers, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "skechers-74",
+    "name": "Ridge 1",
+    "brand": "skechers",
+    "brandName": "Skechers",
+    "officialUrl": "https://www.skechers.in/",
+    "category": "school",
+    "gender": "kids",
+    "price": 3999,
+    "originalPrice": 5999,
+    "rating": 3.9,
+    "reviews": 684,
+    "badge": "Sale",
+    "image": "/products/d65.png",
+    "colors": [
+      {
+        "name": "Jungle Green",
+        "hex": "#2f8f4a",
+        "img": "/products/d65.png",
+        "imgs": [
+          "/products/d65.png"
+        ]
+      }
+    ],
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "material": "Breathable mesh + responsive foam",
+    "features": [
+      "Lightweight foam midsole",
+      "Reinforced heel support",
+      "Breathable engineered upper"
+    ],
+    "description": "The Ridge 1 blends premium materials with everyday performance. Engineered for school, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "reebok-75",
+    "name": "Cadence 2",
+    "brand": "reebok",
+    "brandName": "Reebok",
+    "officialUrl": "https://reebok.abfrl.in/",
+    "category": "comfort",
+    "gender": "kids",
+    "price": 14999,
+    "originalPrice": null,
+    "rating": 4.3,
+    "reviews": 668,
+    "badge": "Bestseller",
+    "image": "/products/d66.png",
+    "colors": [
+      {
+        "name": "Cocoa Casual",
+        "hex": "#8a6240",
+        "img": "/products/d66.png",
+        "imgs": [
+          "/products/d66.png"
+        ]
+      }
+    ],
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "material": "Full-grain leather + rubber",
+    "features": [
+      "Reinforced heel support",
+      "Breathable engineered upper",
+      "Lightweight foam midsole"
+    ],
+    "description": "The Cadence 2 blends premium materials with everyday performance. Engineered for comfort, it delivers a balanced ride, secure fit and all-day comfort — part of the STEPORA demo collection."
+  },
+  {
+    "id": "kids-sunbeam-demo",
+    "name": "Sunbeam Kids Demo",
+    "brand": "nike",
+    "brandName": "Nike",
+    "officialUrl": "https://www.nike.com/in/",
+    "category": "school",
+    "gender": "kids",
+    "price": 3499,
+    "originalPrice": null,
+    "rating": 4.8,
+    "reviews": 3,
+    "badge": "New",
+    "image": "/products/d60.png",
+    "colors": [
+      {
+        "name": "Sunshine Yellow",
+        "hex": "#facc15",
+        "img": "/products/d60.png",
+        "imgs": [
+          "/products/d60.png"
+        ]
+      }
+    ],
+    "sizes": [1, 2, 3, 4, 5, 6],
+    "material": "Breathable mesh + responsive foam",
+    "features": [
+      "Lightweight foam midsole",
+      "Easy hook-and-loop closure",
+      "Flexible rubber outsole"
+    ],
+    "description": "A bright yellow demo shoe for checking the kids catalog and Virtual Try-On flow."
+  }
+]

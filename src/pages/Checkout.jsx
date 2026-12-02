@@ -39,7 +39,7 @@ export default function Checkout() {
   return (
     <div className="container-x py-10 md:py-14">
       <Breadcrumb trail={[{ label: "Bag", to: "/cart" }, { label: "Checkout" }]} />
-      <h1 className="mt-5 font-heading text-4xl font-extrabold text-navy">Checkout</h1>
+      <h1 className="mt-5 font-heading text-3xl sm:text-4xl font-extrabold text-navy">Checkout</h1>
 
       <form onSubmit={submit} className="mt-8 grid gap-10 lg:grid-cols-12">
         <div className="space-y-8 lg:col-span-7">

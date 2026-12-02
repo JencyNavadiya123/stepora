@@ -1,140 +1,297 @@
-import { motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Star } from "lucide-react";
-import Button from "../common/Button";
+import { lazy, Suspense, useState } from "react";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { ArrowRight, Layers, Box, Palette, RotateCw, Undo2, X, Play, Pause } from "lucide-react";
+import { Link } from "react-router-dom";
+import { COMPONENTS, COMPONENT_ORDER } from "../three/sneakerParts";
 
-const STATS = [
-  { value: "10", label: "Global Brands" },
-  { value: "500+", label: "Premium Styles" },
-  { value: "4.9", label: "Avg. Rating" },
+const SneakerLab = lazy(() => import("../three/SneakerLab"));
+
+const COLORWAYS = [
+  { label: "Midnight", hex: "#24344e" },
+  { label: "Bone", hex: "#e3d9c8" },
+  { label: "Terracotta", hex: "#a9543e" },
+  { label: "Cobalt", hex: "#315fa5" },
+];
+
+const VIEWS = [
+  ["angle", "3D"],
+  ["front", "Front"],
+  ["side", "Side"],
+  ["top", "Top"],
+  ["bottom", "Sole"],
 ];
 
 export default function Hero() {
+  const reduceMotion = useReducedMotion();
   const ease = [0.22, 1, 0.36, 1];
 
-  return (
-    <section className="relative w-full overflow-hidden bg-gradient-to-b from-ivory via-bg to-bg">
-      {/* Decorative shapes */}
-      <div className="pointer-events-none absolute -right-20 top-10 h-[560px] w-[560px] rounded-full bg-champagne/25 blur-[90px]" />
-      <div className="pointer-events-none absolute left-1/4 top-1/3 h-72 w-72 rounded-full bg-terra/10 blur-[80px]" />
+  const [spread, setSpread] = useState(0); // 0..1 exploded amount
+  const [autoPlay, setAutoPlay] = useState(true); // default: parts separate & rejoin on a loop
+  const [view, setView] = useState("angle");
+  const [autoRotate, setAutoRotate] = useState(false);
+  const [tint, setTint] = useState(COLORWAYS[2].hex);
+  const [materialsMode, setMaterialsMode] = useState(false);
+  const [hovered, setHovered] = useState(null);
+  const [selected, setSelected] = useState(null);
 
-      <div className="container-x relative grid min-h-[calc(100svh-var(--header-h)-36px)] grid-cols-1 items-center gap-10 py-14 lg:grid-cols-12 lg:py-10">
-        {/* Left: copy */}
-        <div className="order-2 lg:order-1 lg:col-span-6">
+  const active = selected || hovered;
+  const info = active ? COMPONENTS[active] : null;
+
+  const reset = () => {
+    setSpread(0);
+    setAutoPlay(true); // resume the automatic separate-and-rejoin loop
+    setView("angle");
+    setAutoRotate(false);
+    setMaterialsMode(false);
+    setSelected(null);
+    setHovered(null);
+  };
+
+  const CTRLS = [
+    { key: "auto", label: "Auto play", Icon: autoPlay ? Pause : Play, active: autoPlay, on: () => setAutoPlay((a) => !a) },
+    { key: "explore", label: "Explore shoe", Icon: Box, on: () => { setAutoPlay(false); setSpread(0.5); setView("side"); } },
+    { key: "explode", label: "Exploded view", Icon: Layers, active: !autoPlay && spread > 0.5, on: () => { setAutoPlay(false); setSpread((s) => (s > 0.5 ? 0 : 1)); } },
+    { key: "materials", label: "Materials", Icon: Palette, active: materialsMode, on: () => { setAutoPlay(false); setMaterialsMode((m) => !m); setSpread((s) => (s < 0.5 ? 1 : s)); } },
+    { key: "rotate", label: "Rotate 360°", Icon: RotateCw, active: autoRotate, on: () => setAutoRotate((a) => !a) },
+    { key: "reset", label: "Reset view", Icon: Undo2, on: reset },
+  ];
+
+  return (
+    <section className="relative min-h-[calc(100svh-var(--header-h))] overflow-hidden bg-[#10141f] text-white">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_70%_46%,rgba(217,119,69,0.14),transparent_38%)]" />
+      <div className="pointer-events-none absolute -left-40 bottom-0 h-[34rem] w-[34rem] rounded-full bg-[#314363]/20 blur-[100px]" />
+
+      <div className="container-x relative grid min-h-[calc(100svh-var(--header-h))] grid-cols-1 items-center gap-5 py-8 lg:grid-cols-[0.82fr_1.18fr] lg:gap-0 lg:py-10">
+        {/* -------- Left: copy -------- */}
+        <div className="order-2 relative z-10 lg:order-1">
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1, ease }}
-            className="mb-6 inline-flex items-center gap-2 rounded-full border border-line bg-white/70 px-4 py-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-ink2"
+            className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-white/70 backdrop-blur"
           >
             <span className="inline-block h-1.5 w-1.5 rounded-full bg-terra" />
-            New Season Collection
+            A new dimension of footwear
           </motion.div>
 
           <motion.h1
-            initial={{ opacity: 0, y: 24 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.85, delay: 0.18, ease }}
-            className="display-xl text-navy"
+            className="display-xl max-w-2xl !text-white"
           >
-            Move beyond
+            STEP INTO
             <br />
-            <span className="text-terra">the ordinary.</span>
+            <span className="hero-sheen">THE FUTURE.</span>
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 18 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.32, ease }}
-            className="lead mt-6 max-w-md"
+            className="lead mt-6 max-w-md !text-white/65"
           >
-            Step into your next story. Footwear designed for movement, comfort and everyday
-            confidence — from the world's leading brands.
+            Where innovation meets iconic sneaker design. Open it up, inspect every layer, find the pair that moves with you.
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.44, ease }}
-            className="mt-9 flex flex-wrap items-center gap-3"
+            className="mt-8 flex flex-wrap items-center gap-3"
           >
-            <Button variant="accent">
-              Explore Collection <ArrowRight size={16} />
-            </Button>
-            <Button variant="ghost" className="!text-navy">
-              Discover STEPORA <ArrowUpRight size={16} />
-            </Button>
+            <Link to="/men" className="btn btn-accent">
+              Explore collection <ArrowRight size={16} />
+            </Link>
+            <Link to="/our-story" className="btn btn-ghost !border-white/30 !text-white">
+              Our story
+            </Link>
           </motion.div>
 
-          {/* Stats */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.58, ease }}
-            className="mt-12 flex max-w-md items-center divide-x divide-line"
+            transition={{ duration: 0.8, delay: 0.56, ease }}
+            className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3"
           >
-            {STATS.map((s) => (
-              <div key={s.label} className="flex-1 pr-4 first:pl-0 [&:not(:first-child)]:pl-5">
-                <p className="font-heading text-2xl font-extrabold text-navy md:text-3xl">{s.value}</p>
-                <p className="mt-1 text-xs text-ink2">{s.label}</p>
+            {[["2M+", "Pairs shipped"], ["10", "World-class brands"], ["4.9★", "Average rating"]].map(([value, label], i) => (
+              <div key={label} className="flex items-center gap-7">
+                {i > 0 && <span className="h-8 w-px bg-white/15" />}
+                <div>
+                  <p className="font-heading text-xl font-extrabold leading-none text-white">{value}</p>
+                  <p className="mt-1 text-[0.7rem] uppercase tracking-[0.14em] text-white/45">{label}</p>
+                </div>
               </div>
             ))}
           </motion.div>
+
+          {/* Color selector */}
+          <div className="mt-8 flex items-center gap-3">
+            <span className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-white/45">Color</span>
+            <div className="flex items-center gap-2.5">
+              {COLORWAYS.map((c) => (
+                <button
+                  key={c.label}
+                  type="button"
+                  aria-label={`Set upper color to ${c.label}`}
+                  aria-pressed={tint === c.hex}
+                  title={c.label}
+                  onClick={() => setTint(c.hex)}
+                  className={`grid h-7 w-7 place-items-center rounded-full border transition-transform hover:scale-110 ${
+                    tint === c.hex ? "border-white ring-2 ring-white/30 ring-offset-2 ring-offset-[#10141f]" : "border-white/30"
+                  }`}
+                  style={{ backgroundColor: c.hex }}
+                />
+              ))}
+            </div>
+          </div>
         </div>
 
-        {/* Right: hero shoe */}
-        <div className="relative order-1 lg:order-2 lg:col-span-6">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.92 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1, delay: 0.25, ease }}
-            className="relative mx-auto aspect-square w-full max-w-[640px]"
-          >
-            {/* Backing disc */}
-            <div className="absolute inset-[6%] rounded-full bg-gradient-to-br from-white to-ivory shadow-[0_40px_80px_-30px_rgba(17,24,39,0.35)]" />
-            {/* Big STEPORA watermark */}
-            <span className="absolute inset-0 grid place-items-center">
-              <span className="select-none font-heading text-[26vw] font-extrabold leading-none tracking-tighter text-navy/5 lg:text-[13rem]">
-                S
-              </span>
-            </span>
-
-            <motion.img
-              src="/products/p2.png"
-              alt="STEPORA premium sneaker"
-              className="absolute inset-0 h-full w-full object-contain drop-shadow-[0_30px_40px_rgba(17,24,39,0.25)]"
-              initial={{ y: 0 }}
-              animate={{ y: [0, -14, 0] }}
-              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-              style={{ transform: "rotate(-4deg)" }}
-            />
-
-            {/* Floating rating badge */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.9, duration: 0.5 }}
-              className="absolute left-2 top-10 rounded-2xl border border-line bg-white/90 px-4 py-3 shadow-lg backdrop-blur md:left-6"
-            >
-              <div className="flex items-center gap-1 text-terra">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} size={12} fill="currentColor" strokeWidth={0} />
-                ))}
+        {/* -------- Right: 3D lab -------- */}
+        <div className="relative order-1 h-[380px] sm:h-[500px] lg:order-2 lg:h-[660px]">
+          <Suspense
+            fallback={
+              <div className="absolute inset-0 grid place-items-center">
+                <div className="h-10 w-10 animate-spin rounded-full border-2 border-white/15 border-t-terra" />
               </div>
-              <p className="mt-1 text-[0.7rem] font-semibold text-navy">Rated 4.9 / 5</p>
-              <p className="text-[0.62rem] text-ink2">by 12,400+ runners</p>
-            </motion.div>
+            }
+          >
+            <SneakerLab
+              spread={spread}
+              autoPlay={autoPlay}
+              tint={tint}
+              view={view}
+              autoRotate={autoRotate}
+              hovered={hovered}
+              selected={selected}
+              onHover={setHovered}
+              onSelect={(k) => { setAutoPlay(false); setSelected(k); if (!materialsMode) setMaterialsMode(true); }}
+              reduceMotion={reduceMotion}
+            />
+          </Suspense>
 
-            {/* Floating price badge */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 1.05, duration: 0.5 }}
-              className="absolute bottom-10 right-2 rounded-2xl border border-line bg-navy px-5 py-3 text-white shadow-xl md:right-6"
-            >
-              <p className="text-[0.62rem] uppercase tracking-widest text-white/60">From</p>
-              <p className="font-heading text-xl font-extrabold">₹2,999</p>
-            </motion.div>
-          </motion.div>
+          {/* badge */}
+          <div className="pointer-events-none absolute right-2 top-2 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.08] px-4 py-2 text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-white/80 backdrop-blur sm:right-4 sm:top-4">
+            <span className="h-1.5 w-1.5 rounded-full bg-terra shadow-[0_0_12px_rgba(217,119,69,0.9)]" />
+            The Stepora edit
+          </div>
+
+          {/* camera view chips */}
+          <div className="absolute left-2 top-2 flex flex-wrap gap-1.5 sm:left-4 sm:top-4">
+            {VIEWS.map(([key, label]) => (
+              <button
+                key={key}
+                onClick={() => setView(key)}
+                className={`rounded-full border px-3 py-1.5 text-[0.62rem] font-semibold uppercase tracking-[0.1em] backdrop-blur transition-colors ${
+                  view === key ? "border-terra bg-terra/20 text-white" : "border-white/15 bg-white/[0.06] text-white/60 hover:text-white"
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          {/* exploded slider */}
+          <div className="absolute bottom-[4.4rem] left-1/2 w-[min(88%,22rem)] -translate-x-1/2 rounded-full border border-white/10 bg-[#10141f]/70 px-4 py-2.5 backdrop-blur sm:bottom-20">
+            <div className="flex items-center gap-3">
+              <span className="text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-white/50">Exploded</span>
+              <input
+                type="range"
+                min="0"
+                max="100"
+                value={Math.round(spread * 100)}
+                onChange={(e) => { setAutoPlay(false); setSpread(Number(e.target.value) / 100); }}
+                aria-label="Exploded view amount"
+                className="h-1 flex-1 cursor-pointer appearance-none rounded-full bg-white/20 accent-terra"
+              />
+              <span className="w-8 text-right text-[0.6rem] font-semibold tabular-nums text-white/60">{Math.round(spread * 100)}%</span>
+            </div>
+          </div>
+
+          {/* control panel */}
+          <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 flex-wrap justify-center gap-1.5 sm:bottom-5">
+            {CTRLS.map(({ key, label, Icon, active: on, on: handler }) => (
+              <button
+                key={key}
+                onClick={handler}
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-2 text-[0.62rem] font-semibold uppercase tracking-[0.1em] backdrop-blur transition-colors ${
+                  on ? "border-terra bg-terra text-white" : "border-white/15 bg-white/[0.07] text-white/70 hover:border-white/40 hover:text-white"
+                }`}
+              >
+                <Icon size={13} /> <span className="hidden sm:inline">{label}</span>
+              </button>
+            ))}
+          </div>
+
+          {/* material legend (materials mode) */}
+          <AnimatePresence>
+            {materialsMode && (
+              <motion.div
+                initial={{ opacity: 0, x: 12 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: 12 }}
+                className="absolute right-2 top-16 hidden w-40 flex-col gap-1 rounded-2xl border border-white/10 bg-[#10141f]/70 p-2 backdrop-blur lg:flex"
+              >
+                <p className="px-2 py-1 text-[0.56rem] font-bold uppercase tracking-[0.14em] text-white/40">Components</p>
+                {COMPONENT_ORDER.map((k) => (
+                  <button
+                    key={k}
+                    onMouseEnter={() => setHovered(k)}
+                    onMouseLeave={() => setHovered(null)}
+                    onClick={() => setSelected(k)}
+                    className={`flex items-center gap-2 rounded-lg px-2 py-1.5 text-left text-[0.72rem] font-medium transition-colors ${
+                      selected === k ? "bg-white/15 text-white" : "text-white/60 hover:bg-white/10 hover:text-white"
+                    }`}
+                  >
+                    <span className="h-2 w-2 rounded-full" style={{ backgroundColor: COMPONENTS[k].accent }} />
+                    {COMPONENTS[k].label}
+                  </button>
+                ))}
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* material info card */}
+          <AnimatePresence>
+            {info && (
+              <motion.div
+                key={active}
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 14 }}
+                transition={{ duration: 0.25 }}
+                className="absolute bottom-24 left-2 w-[min(90%,19rem)] rounded-2xl border border-white/12 bg-[#10141f]/80 p-4 backdrop-blur-xl sm:bottom-auto sm:left-4 sm:top-24"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-center gap-2">
+                    <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: info.accent }} />
+                    <p className="text-[0.6rem] font-bold uppercase tracking-[0.16em] text-white/50">Component</p>
+                  </div>
+                  {selected && (
+                    <button onClick={() => setSelected(null)} aria-label="Close" className="text-white/40 hover:text-white">
+                      <X size={14} />
+                    </button>
+                  )}
+                </div>
+                <h3 className="mt-1.5 font-heading text-lg font-extrabold text-white">{info.label}</h3>
+                <p className="mt-1 text-sm font-semibold text-terra">{info.material}</p>
+                <ul className="mt-3 space-y-1.5">
+                  {info.properties.map((p) => (
+                    <li key={p} className="flex items-start gap-2 text-xs text-white/70">
+                      <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-terra" /> {p}
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-3 border-t border-white/10 pt-3 text-xs leading-relaxed text-white/55">{info.fn}</p>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {!info && (
+            <div className="pointer-events-none absolute bottom-[7.6rem] left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/10 bg-[#10141f]/55 px-4 py-1.5 text-[0.6rem] font-medium tracking-wide text-white/50 backdrop-blur sm:bottom-[8.5rem]">
+              Drag to rotate · scroll to zoom · click a part
+            </div>
+          )}
         </div>
       </div>
     </section>

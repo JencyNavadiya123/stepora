@@ -7,6 +7,10 @@
     <meta name="theme-color" content="#111827" />
     <meta name="description" content="STEPORA — Move with your style. Premium footwear designed for movement, comfort and everyday confidence." />
 
+    <!-- Start fetching the hero 3D sneaker immediately, in parallel with the JS,
+         so it's warm by the time the hero mounts instead of lagging on first paint. -->
+    <link rel="preload" href="/Seam_XVIII_OG.glb" as="fetch" type="model/gltf-binary" crossorigin="anonymous" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

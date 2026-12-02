@@ -12,7 +12,7 @@ export default function Wishlist() {
   return (
     <div className="container-x py-10 md:py-14">
       <Breadcrumb trail={[{ label: "Wishlist" }]} />
-      <h1 className="mt-5 font-heading text-4xl font-extrabold text-navy">Wishlist</h1>
+      <h1 className="mt-5 font-heading text-3xl sm:text-4xl font-extrabold text-navy">Wishlist</h1>
       <p className="mt-2 text-ink2">{items.length} saved item{items.length === 1 ? "" : "s"}</p>
 
       {items.length === 0 ? (

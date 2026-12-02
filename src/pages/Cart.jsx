@@ -13,7 +13,7 @@ export default function Cart() {
   return (
     <div className="container-x py-10 md:py-14">
       <Breadcrumb trail={[{ label: "Shopping Bag" }]} />
-      <h1 className="mt-5 font-heading text-4xl font-extrabold text-navy">Shopping bag</h1>
+      <h1 className="mt-5 font-heading text-3xl sm:text-4xl font-extrabold text-navy">Shopping bag</h1>
 
       {cart.items.length === 0 ? (
         <div className="mt-10 rounded-3xl border border-line bg-white py-20 text-center">

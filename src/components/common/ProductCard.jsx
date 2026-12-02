@@ -1,5 +1,5 @@
-import { Link } from "react-router-dom";
-import { Heart, ShoppingBag } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
+import { Heart, ShoppingBag, Camera } from "lucide-react";
 import { motion } from "framer-motion";
 import Rating from "./Rating";
 import PriceDisplay from "./PriceDisplay";
@@ -16,7 +16,13 @@ const badgeColor = {
 export default function ProductCard({ product }) {
   const wishlist = useWishlist();
   const cart = useCart();
+  const navigate = useNavigate();
   const saved = wishlist.has(product.id);
+
+  const tryOn = (e) => {
+    e.preventDefault();
+    navigate(`/try-on?product=${product.id}`);
+  };
 
   const quickAdd = (e) => {
     e.preventDefault();
@@ -50,6 +56,15 @@ export default function ProductCard({ product }) {
             className="absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center rounded-full border border-line bg-white/90 text-ink backdrop-blur transition-colors hover:text-terra"
           >
             <Heart size={16} fill={saved ? "#D97745" : "none"} stroke={saved ? "#D97745" : "currentColor"} strokeWidth={1.8} />
+          </button>
+
+          <button
+            aria-label="Virtual try-on"
+            title="Virtual try-on"
+            onClick={tryOn}
+            className="absolute right-3 top-14 z-10 grid h-9 w-9 place-items-center rounded-full border border-line bg-white/90 text-ink backdrop-blur transition-colors hover:text-terra"
+          >
+            <Camera size={16} strokeWidth={1.8} />
           </button>
 
           <img

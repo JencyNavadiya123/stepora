@@ -12,9 +12,32 @@ export const FINISHES = {
 };
 
 // Apply the chosen design variant, then a live color tint + finish.
-export default function Shoe3D({ variantName, tint, finishKey = "balanced" }) {
+export default function Shoe3D({ variantName, tint, finishKey = "balanced", onHoverChange }) {
   const gltf = useGLTF(MODEL);
   const { scene } = gltf;
+
+  const setHover = (event, active) => {
+    const materials = Array.isArray(event.object.material)
+      ? event.object.material
+      : [event.object.material];
+
+    materials.forEach((material) => {
+      if (!material?.emissive) return;
+      if (active) {
+        if (!material.userData.hoverEmissive) {
+          material.userData.hoverEmissive = material.emissive.clone();
+          material.userData.hoverEmissiveIntensity = material.emissiveIntensity;
+        }
+        material.emissive.set("#d97745");
+        material.emissiveIntensity = 0.35;
+      } else if (material.userData.hoverEmissive) {
+        material.emissive.copy(material.userData.hoverEmissive);
+        material.emissiveIntensity = material.userData.hoverEmissiveIntensity;
+      }
+    });
+
+    onHoverChange?.(active);
+  };
 
   useEffect(() => {
     const ext = gltf.userData?.gltfExtensions?.KHR_materials_variants;
@@ -51,7 +74,13 @@ export default function Shoe3D({ variantName, tint, finishKey = "balanced" }) {
     });
   }, [variantName, tint, finishKey, scene, gltf]);
 
-  return <primitive object={scene} />;
+  return (
+    <primitive
+      object={scene}
+      onPointerOver={(event) => setHover(event, true)}
+      onPointerOut={(event) => setHover(event, false)}
+    />
+  );
 }
 
 useGLTF.preload(MODEL);

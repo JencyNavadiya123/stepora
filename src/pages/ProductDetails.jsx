@@ -1,6 +1,6 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { useParams, Navigate, Link, useNavigate } from "react-router-dom";
-import { Heart, ShoppingBag, Camera, Truck, RotateCcw, ShieldCheck, Check, ExternalLink, Box } from "lucide-react";
+import { Heart, ShoppingBag, Camera, Truck, RotateCcw, ShieldCheck, Check, Box, ZoomIn, ZoomOut } from "lucide-react";
 import Breadcrumb from "../components/common/Breadcrumb";
 import Rating from "../components/common/Rating";
 import PriceDisplay from "../components/common/PriceDisplay";
@@ -23,6 +23,22 @@ export default function ProductDetails() {
   const [size, setSize] = useState(null);
   const [err, setErr] = useState(false);
   const [added, setAdded] = useState(false);
+  const [zoom, setZoom] = useState(1);
+
+  useEffect(() => {
+    if (!product) return;
+    const firstColor = product.colors[0];
+    setColor(firstColor);
+    setActiveImg(firstColor?.imgs?.[0] || firstColor?.img || product.image);
+    setSize(null);
+    setErr(false);
+    setAdded(false);
+    setZoom(1);
+  }, [product?.id]);
+
+  useEffect(() => {
+    setZoom(1);
+  }, [activeImg]);
 
   const similar = useMemo(() => {
     if (!product) return [];
@@ -31,13 +47,51 @@ export default function ProductDetails() {
     return pool.slice(0, 4);
   }, [product]);
 
-  // Gallery = the SELECTED colorway's own angles (side / rear / top of the same
-  // shoe), then the product's other colorways — all genuinely this product.
-  const gallery = useMemo(() => {
-    if (!product || !color) return [];
-    const imgs = [...(color.imgs || [color.img])];
-    product.colors.filter((c) => c.name !== color.name).forEach((c) => imgs.push(c.img));
-    return [...new Set(imgs)].slice(0, 6);
+  // Gallery is assembled AUTOMATICALLY for every product — no per-product config.
+  // We build a candidate list from: the selected colorway's own images, derived
+  // angle variants of its studio shot (-b rear / -t top / -s side / -2 / -3), the
+  // worn-on-model photo (/worn/<same-file>), then every other colorway. Each
+  // candidate is probed in the browser and only the ones that actually load are
+  // kept — so a brand-new product shows a rich gallery the moment its files exist,
+  // and never shows a broken thumbnail.
+  const [gallery, setGallery] = useState([]);
+
+  useEffect(() => {
+    if (!product || !color) return;
+    const primary = (color.imgs?.length ? color.imgs[0] : color.img) || product.image;
+    const dot = primary.lastIndexOf(".");
+    const base = primary.slice(0, dot);
+    const ext = primary.slice(dot) || ".png";
+    const file = primary.split("/").pop();
+
+    const candidates = [];
+    (color.imgs?.length ? color.imgs : [color.img]).forEach((i) => candidates.push(i));
+    ["-b", "-t", "-s", "-2", "-3", "-4"].forEach((suf) => candidates.push(base + suf + ext));
+    candidates.push("/worn/" + file);
+    product.colors
+      .filter((c) => c.name !== color.name)
+      .forEach((c) => (c.imgs?.length ? c.imgs : [c.img]).forEach((i) => candidates.push(i)));
+
+    const uniq = [...new Set(candidates.filter(Boolean))];
+    let alive = true;
+    Promise.all(
+      uniq.map(
+        (src) =>
+          new Promise((res) => {
+            const im = new Image();
+            im.onload = () => res(im.naturalWidth > 1 ? src : null);
+            im.onerror = () => res(null);
+            im.src = src;
+          })
+      )
+    ).then((valid) => {
+      if (!alive) return;
+      const list = valid.filter(Boolean).slice(0, 8);
+      setGallery(list.length ? list : [primary]);
+    });
+    return () => {
+      alive = false;
+    };
   }, [product, color]);
 
   if (!product) return <Navigate to="/" replace />;
@@ -81,9 +135,49 @@ export default function ProductDetails() {
                 {product.badge}
               </span>
             )}
-            <img src={image} alt={product.name} className="h-full w-full object-contain p-8" />
+            <img
+              src={image}
+              alt={product.name}
+              className="h-full w-full object-contain p-8 transition-transform duration-300 ease-out"
+              style={{ transform: `scale(${zoom})` }}
+            />
+            <div className="absolute bottom-4 right-4 z-10 flex items-center gap-1 rounded-full border border-line bg-white/90 p-1 shadow-md backdrop-blur">
+              <button
+                type="button"
+                aria-label="Zoom out"
+                title="Zoom out"
+                disabled={zoom <= 1}
+                onClick={() => setZoom((value) => Math.max(1, value - 0.25))}
+                className="grid h-9 w-9 place-items-center rounded-full text-navy transition-colors hover:bg-bg disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                <ZoomOut size={17} />
+              </button>
+              <span className="min-w-10 text-center text-xs font-semibold tabular-nums text-ink2">
+                {Math.round(zoom * 100)}%
+              </span>
+              <button
+                type="button"
+                aria-label="Zoom in"
+                title="Zoom in"
+                disabled={zoom >= 2.5}
+                onClick={() => setZoom((value) => Math.min(2.5, value + 0.25))}
+                className="grid h-9 w-9 place-items-center rounded-full text-navy transition-colors hover:bg-bg disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                <ZoomIn size={17} />
+              </button>
+              <button
+                type="button"
+                aria-label="Reset zoom"
+                title="Reset zoom"
+                disabled={zoom === 1}
+                onClick={() => setZoom(1)}
+                className="grid h-9 w-9 place-items-center rounded-full text-navy transition-colors hover:bg-bg disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                <RotateCcw size={15} />
+              </button>
+            </div>
           </div>
-          <div className="mt-4 grid grid-cols-5 gap-3">
+          <div className="mt-4 grid grid-cols-4 gap-3 sm:grid-cols-5">
             {gallery.map((src, i) => (
               <button
                 key={i}
@@ -158,7 +252,7 @@ export default function ProductDetails() {
               <Heart size={16} fill={saved ? "#D97745" : "none"} stroke={saved ? "#D97745" : "currentColor"} />
               {saved ? "Saved" : "Wishlist"}
             </button>
-            <button onClick={() => navigate("/try-on")} className="btn btn-ghost !text-navy">
+            <button onClick={() => navigate(`/try-on?product=${product.id}`)} className="btn btn-ghost !text-navy">
               <Camera size={16} /> Try on
             </button>
           </div>
@@ -194,9 +288,6 @@ export default function ProductDetails() {
               <h3 className="font-heading text-sm font-bold uppercase tracking-wider text-navy">Material</h3>
               <p className="mt-2 text-sm text-ink2">{product.material}</p>
             </div>
-            <a href={product.officialUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm font-semibold text-terra hover:underline">
-              View {product.brandName} official site <ExternalLink size={14} />
-            </a>
           </div>
         </div>
       </div>
