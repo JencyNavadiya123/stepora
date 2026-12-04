@@ -13,7 +13,7 @@ export default function MegaMenu({ active }) {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -8 }}
       transition={{ duration: 0.22 }}
-      className="absolute inset-x-0 top-full hidden border-t border-line bg-bg text-ink backdrop-blur-xl lg:block"
+      className="absolute inset-x-0 top-full hidden border-t border-line bg-ivory text-ink backdrop-blur-xl lg:block"
     >
       <div className="container-x grid grid-cols-12 gap-10 py-10">
         {data.columns.map((col) => (
@@ -33,13 +33,20 @@ export default function MegaMenu({ active }) {
           </div>
         ))}
         <div className="col-span-6">
-          <div className="relative flex h-full min-h-[210px] flex-col justify-end overflow-hidden rounded-2xl border border-line bg-gradient-to-br from-ivory to-white p-7">
-            <div className="absolute -right-10 -top-10 h-48 w-48 rounded-full bg-champagne/30 blur-3xl" />
-            <p className="eyebrow text-terra">{data.feature.kicker}</p>
-            <p className="mt-2 max-w-xs heading-md text-navy">{data.feature.title}</p>
-            <Link to={base} className="mt-4 inline-flex w-fit items-center gap-2 text-sm font-semibold text-navy underline-offset-4 hover:text-terra hover:underline">
-              {data.feature.cta} →
-            </Link>
+          <div className="group relative flex h-full min-h-[210px] flex-col justify-end overflow-hidden rounded-2xl border border-line p-7">
+            <img
+              src="/banners/sneakers-circle.png"
+              alt=""
+              className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-navy/80 via-navy/30 to-transparent" />
+            <div className="relative">
+              <p className="eyebrow text-champagne">{data.feature.kicker}</p>
+              <p className="mt-2 max-w-xs heading-md text-white">{data.feature.title}</p>
+              <Link to={base} className="mt-4 inline-flex w-fit items-center gap-2 text-sm font-semibold text-white underline-offset-4 hover:text-champagne hover:underline">
+                {data.feature.cta} →
+              </Link>
+            </div>
           </div>
         </div>
       </div>

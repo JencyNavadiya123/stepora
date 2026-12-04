@@ -10,7 +10,7 @@ const CARDS = [
 
 export default function CategoryShowcase() {
   return (
-    <div className="grid gap-5 md:grid-cols-3">
+    <div className="grid gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
       {CARDS.map((c, i) => (
         <motion.div
           key={c.label}
@@ -21,7 +21,7 @@ export default function CategoryShowcase() {
         >
           <Link
             to={c.to}
-            className={`group relative flex h-[340px] flex-col justify-between overflow-hidden rounded-3xl border border-line bg-gradient-to-br ${c.bg} p-7 ${c.text}`}
+            className={`group relative flex h-[clamp(290px,70vw,340px)] flex-col justify-between overflow-hidden rounded-3xl border border-line bg-gradient-to-br ${c.bg} p-6 sm:h-[340px] sm:p-7 ${c.text}`}
           >
             <div className="relative z-10">
               <p className="eyebrow !text-current opacity-70">Shop</p>

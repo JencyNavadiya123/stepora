@@ -25,7 +25,7 @@ export default function Home() {
       {/* Trending */}
       <Section tone="white">
         <SectionHeading eyebrow="Hot right now" title="Trending sneakers." link="/men" />
-        <ProductGrid products={trending()} />
+        <ProductGrid products={trending()} cols="solo" />
       </Section>
 
       {/* Explore by shoe type */}
@@ -37,7 +37,7 @@ export default function Home() {
       {/* New arrivals */}
       <Section tone="white">
         <SectionHeading eyebrow="Fresh drops" title="New arrivals." link="/women" />
-        <ProductGrid products={newArrivals().length ? newArrivals() : trending()} />
+        <ProductGrid products={newArrivals().length ? newArrivals() : trending()} cols="solo" />
       </Section>
 
       {/* Featured brands */}
@@ -54,7 +54,7 @@ export default function Home() {
       {/* Best sellers */}
       <Section tone="white">
         <SectionHeading eyebrow="Loved by many" title="Best sellers." link="/men" />
-        <ProductGrid products={bestSellers()} />
+        <ProductGrid products={bestSellers()} cols="solo" />
       </Section>
 
       {/* Performance meets comfort */}

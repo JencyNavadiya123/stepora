@@ -76,6 +76,12 @@ function Sneaker({ spread, autoPlay, tint, hovered, selected, onHover, onSelect,
     const reg = {}; // compKey -> { meshes:[{mesh, original, mats, leatherMats}] }
     clone.traverse((o) => {
       if (!o.isMesh) return;
+      // Hide the model's printed brand logos (TonguePrint / HeelPrint) so no
+      // baked-in wordmark shows on the shoe.
+      if (/print/i.test(o.name)) {
+        o.visible = false;
+        return;
+      }
       o.castShadow = true;
       o.receiveShadow = true;
       const key = componentOf(o.name);
@@ -83,11 +89,30 @@ function Sneaker({ spread, autoPlay, tint, hovered, selected, onHover, onSelect,
       const leatherMats = [];
       mats.forEach((m, i) => {
         const origName = (Array.isArray(o.material) ? o.material[i] : o.material)?.name || "";
-        if (origName === "Leather_White") leatherMats.push(m);
+        const nm = origName.toLowerCase();
+        // Tint the main shell: the whole leather upper + collar + tongue (every
+        // panel sharing the "Leather_White" material), plus anything a model
+        // explicitly names as leather/upper. Lining/laces/sole/stitch stay as
+        // they are so it reads like a real colourway.
+        const tintable =
+          key === "upper" ||
+          key === "collar" ||
+          key === "tongue" ||
+          (nm.includes("leather") && !nm.includes("lining")) ||
+          nm.includes("upper");
+        if (tintable && m.color) {
+          m.userData.baseColor = m.color.clone();
+          // Make the colour read clearly: neutralise the near-white base and
+          // calm reflections so the chosen hue isn't washed out by the studio env.
+          m.metalness = Math.min(m.metalness ?? 0.2, 0.25);
+          if (m.roughness != null) m.roughness = Math.min(Math.max(m.roughness, 0.45), 0.8);
+          leatherMats.push(m);
+        }
         m.userData.baseEmissive = m.emissive ? m.emissive.clone() : new THREE.Color(0, 0, 0);
         m.userData.baseEmissiveIntensity = m.emissiveIntensity ?? 1;
-        // Lift reflections so the procedural studio env reads on every surface.
-        if ("envMapIntensity" in m) m.envMapIntensity = 1.15;
+        // Lift reflections so the studio env reads — but keep them calmer on the
+        // tinted shell so the chosen colour stays saturated and obvious.
+        if ("envMapIntensity" in m) m.envMapIntensity = m.userData.baseColor ? 0.7 : 1.15;
         m.needsUpdate = true;
       });
       o.material = Array.isArray(o.material) ? mats : mats[0];
@@ -101,10 +126,17 @@ function Sneaker({ spread, autoPlay, tint, hovered, selected, onHover, onSelect,
     return { model: clone, registry: reg, unit: u };
   }, [source]);
 
-  // Tint the leather (upper) when the color selector changes.
+  // Tint the leather (upper) when the color selector changes. Runs on mount too,
+  // so the shoe shows the active colourway immediately.
   useEffect(() => {
+    if (!tint) return;
     Object.values(registry).forEach(({ meshes }) =>
-      meshes.forEach(({ leatherMats }) => leatherMats.forEach((m) => tint && m.color.set(tint)))
+      meshes.forEach(({ leatherMats }) =>
+        leatherMats.forEach((m) => {
+          m.color.set(tint);
+          m.needsUpdate = true;
+        })
+      )
     );
   }, [registry, tint]);
 

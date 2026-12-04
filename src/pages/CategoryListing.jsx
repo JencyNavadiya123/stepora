@@ -16,6 +16,7 @@ export default function CategoryListing() {
         eyebrow="Category"
         title={cat.name}
         subtitle={cat.blurb}
+        collage
         trail={[{ label: "Categories", to: "/categories" }, { label: cat.name }]}
       />
       <div className="container-x py-12 md:py-16">

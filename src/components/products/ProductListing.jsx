@@ -136,8 +136,8 @@ export default function ProductListing({ products, showBrandFilter = true }) {
       </aside>
 
       {/* Content */}
-      <div className="lg:col-span-9">
-        <div className="mb-7 flex items-center justify-between gap-4">
+      <div className="min-w-0 lg:col-span-9">
+        <div className="mb-7 flex flex-wrap items-center justify-between gap-3">
           <p className="text-sm text-ink2">
             <span className="font-semibold text-navy">{filtered.length}</span> products
           </p>
@@ -181,9 +181,17 @@ export default function ProductListing({ products, showBrandFilter = true }) {
               <button onClick={() => setOpen(false)}><X size={22} /></button>
             </div>
             {FilterPanel}
-            <button onClick={() => setOpen(false)} className="btn btn-accent mt-8 w-full">
-              Show {filtered.length} results
-            </button>
+            <div className="mt-8 flex gap-3">
+              <button
+                onClick={clearAll}
+                className="btn btn-ghost flex-1"
+              >
+                Clear all
+              </button>
+              <button onClick={() => setOpen(false)} className="btn btn-accent flex-1">
+                Show {filtered.length}
+              </button>
+            </div>
           </div>
         </div>
       )}

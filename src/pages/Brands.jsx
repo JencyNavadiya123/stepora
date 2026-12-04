@@ -11,8 +11,10 @@ export default function Brands() {
         eyebrow="Our brands"
         title="Ten iconic names."
         subtitle="The world's leading footwear brands, curated in one premium destination."
+        image="/banners/mens-shoes.png"
         trail={[{ label: "Brands" }]}
       />
+      <section className="bg-ivory">
       <div className="container-x py-12 md:py-16">
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {BRANDS.map((b) => (
@@ -36,6 +38,7 @@ export default function Brands() {
           ))}
         </div>
       </div>
+      </section>
     </>
   );
 }

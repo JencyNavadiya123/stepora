@@ -10,6 +10,7 @@ export default function Categories() {
         eyebrow="Shop by category"
         title="All categories."
         subtitle="From running to formal — find exactly the kind of step you need."
+        collage
         trail={[{ label: "Categories" }]}
       />
       <div className="container-x py-12 md:py-16">

@@ -62,8 +62,8 @@ export default function Hero() {
       <div className="pointer-events-none absolute -left-40 bottom-0 h-[34rem] w-[34rem] rounded-full bg-[#314363]/20 blur-[100px]" />
 
       <div className="container-x relative grid min-h-[calc(100svh-var(--header-h))] grid-cols-1 items-center gap-5 py-8 lg:grid-cols-[0.82fr_1.18fr] lg:gap-0 lg:py-10">
-        {/* -------- Left: copy -------- */}
-        <div className="order-2 relative z-10 lg:order-1">
+        {/* -------- Left: copy (heading-first on mobile) -------- */}
+        <div className="order-1 relative z-10">
           <motion.div
             initial={reduceMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
@@ -98,12 +98,12 @@ export default function Hero() {
             initial={reduceMotion ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.44, ease }}
-            className="mt-8 flex flex-wrap items-center gap-3"
+            className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center"
           >
-            <Link to="/men" className="btn btn-accent">
+            <Link to="/men" className="btn btn-accent max-sm:w-full max-sm:justify-center">
               Explore collection <ArrowRight size={16} />
             </Link>
-            <Link to="/our-story" className="btn btn-ghost !border-white/30 !text-white">
+            <Link to="/our-story" className="btn btn-ghost !border-white/30 !text-white max-sm:w-full max-sm:justify-center">
               Our story
             </Link>
           </motion.div>
@@ -112,14 +112,14 @@ export default function Hero() {
             initial={reduceMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.56, ease }}
-            className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3"
+            className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 sm:gap-x-7"
           >
             {[["2M+", "Pairs shipped"], ["10", "World-class brands"], ["4.9★", "Average rating"]].map(([value, label], i) => (
-              <div key={label} className="flex items-center gap-7">
+              <div key={label} className="flex items-center gap-5 sm:gap-7">
                 {i > 0 && <span className="h-8 w-px bg-white/15" />}
                 <div>
-                  <p className="font-heading text-xl font-extrabold leading-none text-white">{value}</p>
-                  <p className="mt-1 text-[0.7rem] uppercase tracking-[0.14em] text-white/45">{label}</p>
+                  <p className="font-heading text-lg font-extrabold leading-none text-white sm:text-xl">{value}</p>
+                  <p className="mt-1 whitespace-nowrap text-[0.68rem] uppercase tracking-[0.14em] text-white/45 sm:text-[0.7rem]">{label}</p>
                 </div>
               </div>
             ))}
@@ -147,8 +147,25 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* -------- Right: 3D lab -------- */}
-        <div className="relative order-1 h-[380px] sm:h-[500px] lg:order-2 lg:h-[660px]">
+        {/* -------- Right: interactive 3D on desktop · simple static image on smaller screens -------- */}
+        <div className="relative order-2 h-[clamp(300px,58vw,440px)] w-full sm:h-[500px] lg:h-[660px]">
+          {/* Simple hero (mobile + tablet) */}
+          <div className="absolute inset-0 overflow-hidden rounded-3xl bg-gradient-to-br from-[#0b0e16] via-[#121a2b] to-[#1b2740] lg:hidden">
+            <img
+              src="/hero-static.png"
+              alt="Stepora sneakers"
+              loading="eager"
+              onError={(e) => { e.currentTarget.src = "/products/p6.png"; }}
+              className="h-full w-full object-contain p-6 drop-shadow-2xl sm:p-10"
+            />
+            <div className="absolute right-4 top-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.08] px-4 py-2 text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-white/80 backdrop-blur">
+              <span className="h-1.5 w-1.5 rounded-full bg-terra shadow-[0_0_12px_rgba(217,119,69,0.9)]" />
+              The Stepora edit
+            </div>
+          </div>
+
+          {/* Interactive 3D lab (desktop only) */}
+          <div className="absolute inset-0 hidden lg:block">
           <Suspense
             fallback={
               <div className="absolute inset-0 grid place-items-center">
@@ -177,12 +194,12 @@ export default function Hero() {
           </div>
 
           {/* camera view chips */}
-          <div className="absolute left-2 top-2 flex flex-wrap gap-1.5 sm:left-4 sm:top-4">
+          <div className="absolute left-4 top-4 hidden flex-wrap gap-1.5 lg:flex">
             {VIEWS.map(([key, label]) => (
               <button
                 key={key}
                 onClick={() => setView(key)}
-                className={`rounded-full border px-3 py-1.5 text-[0.62rem] font-semibold uppercase tracking-[0.1em] backdrop-blur transition-colors ${
+                className={`rounded-full border px-2.5 py-1.5 text-[0.62rem] font-semibold uppercase tracking-[0.1em] backdrop-blur transition-colors sm:px-3 ${
                   view === key ? "border-terra bg-terra/20 text-white" : "border-white/15 bg-white/[0.06] text-white/60 hover:text-white"
                 }`}
               >
@@ -191,10 +208,11 @@ export default function Hero() {
             ))}
           </div>
 
-          {/* exploded slider */}
-          <div className="absolute bottom-[4.4rem] left-1/2 w-[min(88%,22rem)] -translate-x-1/2 rounded-full border border-white/10 bg-[#10141f]/70 px-4 py-2.5 backdrop-blur sm:bottom-20">
-            <div className="flex items-center gap-3">
-              <span className="text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-white/50">Exploded</span>
+          {/* unified control dock */}
+          <div className="absolute bottom-3 left-1/2 hidden w-[min(94%,34rem)] -translate-x-1/2 rounded-2xl border border-white/10 bg-[#0d111b]/80 p-2.5 shadow-[0_18px_50px_-20px_rgba(0,0,0,0.9)] backdrop-blur-xl sm:bottom-5 sm:p-3 lg:block">
+            {/* exploded slider row */}
+            <div className="flex items-center gap-3 px-1.5 pb-2.5">
+              <span className="text-[0.58rem] font-semibold uppercase tracking-[0.14em] text-white/45">Exploded</span>
               <input
                 type="range"
                 min="0"
@@ -202,25 +220,29 @@ export default function Hero() {
                 value={Math.round(spread * 100)}
                 onChange={(e) => { setAutoPlay(false); setSpread(Number(e.target.value) / 100); }}
                 aria-label="Exploded view amount"
-                className="h-1 flex-1 cursor-pointer appearance-none rounded-full bg-white/20 accent-terra"
+                className="stepora-range h-1.5 flex-1 cursor-pointer appearance-none rounded-full"
+                style={{ background: `linear-gradient(to right, #d97745 ${Math.round(spread * 100)}%, rgba(255,255,255,0.14) ${Math.round(spread * 100)}%)` }}
               />
-              <span className="w-8 text-right text-[0.6rem] font-semibold tabular-nums text-white/60">{Math.round(spread * 100)}%</span>
+              <span className="w-9 text-right text-[0.6rem] font-semibold tabular-nums text-white/55">{Math.round(spread * 100)}%</span>
             </div>
-          </div>
 
-          {/* control panel */}
-          <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 flex-wrap justify-center gap-1.5 sm:bottom-5">
-            {CTRLS.map(({ key, label, Icon, active: on, on: handler }) => (
-              <button
-                key={key}
-                onClick={handler}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-2 text-[0.62rem] font-semibold uppercase tracking-[0.1em] backdrop-blur transition-colors ${
-                  on ? "border-terra bg-terra text-white" : "border-white/15 bg-white/[0.07] text-white/70 hover:border-white/40 hover:text-white"
-                }`}
-              >
-                <Icon size={13} /> <span className="hidden sm:inline">{label}</span>
-              </button>
-            ))}
+            {/* divider */}
+            <div className="h-px w-full bg-white/8" />
+
+            {/* control buttons row */}
+            <div className="flex flex-wrap items-center justify-center gap-1.5 pt-2.5">
+              {CTRLS.map(({ key, label, Icon, active: on, on: handler }) => (
+                <button
+                  key={key}
+                  onClick={handler}
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[0.6rem] font-semibold uppercase tracking-[0.1em] transition-colors ${
+                    on ? "border-terra bg-terra text-white shadow-[0_0_16px_-2px_rgba(217,119,69,0.7)]" : "border-white/12 bg-white/[0.05] text-white/65 hover:border-white/35 hover:bg-white/10 hover:text-white"
+                  }`}
+                >
+                  <Icon size={13} /> <span className="hidden sm:inline">{label}</span>
+                </button>
+              ))}
+            </div>
           </div>
 
           {/* material legend (materials mode) */}
@@ -288,10 +310,11 @@ export default function Hero() {
           </AnimatePresence>
 
           {!info && (
-            <div className="pointer-events-none absolute bottom-[7.6rem] left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/10 bg-[#10141f]/55 px-4 py-1.5 text-[0.6rem] font-medium tracking-wide text-white/50 backdrop-blur sm:bottom-[8.5rem]">
+            <div className="pointer-events-none absolute bottom-[8.4rem] left-1/2 hidden -translate-x-1/2 whitespace-nowrap rounded-full border border-white/10 bg-[#10141f]/55 px-4 py-1.5 text-[0.6rem] font-medium tracking-wide text-white/50 backdrop-blur sm:bottom-[9.5rem] lg:block">
               Drag to rotate · scroll to zoom · click a part
             </div>
           )}
+          </div>
         </div>
       </div>
     </section>

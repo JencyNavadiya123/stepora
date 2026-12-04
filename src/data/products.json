@@ -3097,6 +3097,74 @@
         ]
       }
     ],
+    
+    "sizes": [1, 2, 3, 4, 5, 6],
+    "material": "Breathable mesh + responsive foam",
+    "features": [
+      "Lightweight foam midsole",
+      "Easy hook-and-loop closure",
+      "Flexible rubber outsole"
+    ],
+    "description": "A bright yellow demo shoe for checking the kids catalog and Virtual Try-On flow."
+  },
+  {
+    "id": "puma-suede-crib",
+    "name": "Puma Suede Infant Classic Crib Shoes",
+    "brand": "puma",
+    "brandName": "Puma",
+    "officialUrl": "https://in.puma.com/",
+    "category": "casual-sneakers",
+    "gender": "kids",
+    "price": 1899,
+    "originalPrice": 2099,
+    "rating": 5,
+    "reviews": 1,
+    "badge": "New",
+    "image": "/products/puma-crib.png",
+    "colors": [
+      {
+        "name": "Pink Lady / White",
+        "hex": "#e8c4cd",
+        "img": "/products/puma-crib.png",
+        "imgs": [
+          "/products/puma-crib.png"
+        ]
+      }
+    ],
+    "sizes": [1, 2, 3, 4],
+    "material": "Suede upper + rubber outsole",
+    "features": [
+      "Soft suede upper",
+      "Classic PUMA Formstrip",
+      "Flexible crib-friendly sole"
+    ],
+    "description": "The iconic PUMA Suede, sized for the littlest feet. A soft suede upper with the classic Formstrip and a flexible sole make these infant crib shoes a timeless first pair — part of the STEPORA demo collection."
+  },
+  {
+    "id": "nike-kids-demo",
+    "name": "Nike Kids Demo",
+    "brand": "nike",
+    "brandName": "Nike",
+    "officialUrl": "https://www.nike.com/in/",
+    "category": "school",
+    "gender": "kids",
+    "price": 3499,
+    "originalPrice": null,
+    "rating": 4.8,
+    "reviews": 3,
+    "badge": "New",
+    "image": "/products/d60.png",
+    "colors": [
+      {
+        "name": "Sunshine Yellow",
+        "hex": "#facc15",
+        "img": "/products/d60.png",
+        "imgs": [
+          "/products/d60.png"
+        ]
+      }
+    ],
+    
     "sizes": [1, 2, 3, 4, 5, 6],
     "material": "Breathable mesh + responsive foam",
     "features": [

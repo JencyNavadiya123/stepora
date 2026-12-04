@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Camera, Globe, AtSign, Play, ArrowUp, CreditCard } from "lucide-react";
+import { Camera, Globe, AtSign, Play, ArrowUp } from "lucide-react";
 import Newsletter from "../common/Newsletter";
 
 const COLS = [
@@ -13,8 +13,8 @@ const COLS = [
   {
     title: "Customer Service",
     links: [
-      ["Contact Us", "/our-story"], ["FAQs", "/our-story"], ["Shipping Info", "/our-story"],
-      ["Returns & Exchanges", "/our-story"], ["Track Order", "/our-story"],
+      ["Contact Us", "/contact"], ["FAQs", "/faq"], ["Shipping Info", "/shipping"],
+      ["Returns & Exchanges", "/returns"],
     ],
   },
   {
@@ -38,7 +38,7 @@ export default function Footer() {
 
   return (
     <footer className="relative overflow-hidden border-t border-line bg-ivory text-ink">
-      <div className="container-x relative py-16 md:py-24">
+      <div className="container-x relative py-12 sm:py-16 md:py-24">
         {/* Top: brand + newsletter */}
         <div className="grid gap-12 border-b border-line pb-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(400px,0.9fr)] lg:items-start lg:gap-16">
           <div className="max-w-sm">
@@ -69,7 +69,7 @@ export default function Footer() {
         </div>
 
         {/* Link columns */}
-        <div className="grid grid-cols-2 gap-8 py-12 md:grid-cols-4">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-12 sm:gap-8 lg:grid-cols-4">
           {COLS.map((col) => (
             <div key={col.title}>
               <h4 className="mb-4 font-heading text-sm font-bold uppercase tracking-[0.12em]">{col.title}</h4>
@@ -97,16 +97,9 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="flex flex-col gap-6 border-t border-line pt-8 md:flex-row md:items-center md:justify-between">
           <p className="text-xs text-ink2">© {new Date().getFullYear()} STEPORA. All rights reserved.</p>
-          <div className="flex items-center gap-2">
-            {["VISA", "MC", "AMEX", "PAY"].map((p) => (
-              <span key={p} className="inline-flex h-7 items-center gap-1 rounded-md border border-line bg-white px-2 text-[0.6rem] font-semibold tracking-wider text-ink2">
-                <CreditCard size={12} /> {p}
-              </span>
-            ))}
-          </div>
           <div className="flex items-center gap-5 text-xs text-ink2">
-            <a href="#" className="transition-colors hover:text-ink">Privacy</a>
-            <a href="#" className="transition-colors hover:text-ink">Terms</a>
+            <Link to="/privacy" className="transition-colors hover:text-ink">Privacy</Link>
+            <Link to="/terms" className="transition-colors hover:text-ink">Terms</Link>
             <button
               onClick={scrollTop}
               className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-ink transition-colors hover:border-terra hover:text-terra"

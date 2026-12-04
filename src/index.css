@@ -13,6 +13,29 @@
   --line: rgba(17, 24, 39, 0.1);
   --header-h: 76px;
   --container: 1600px;
+
+  /* ---------- Centralized fluid type scale (clamp) ----------
+     One source of truth for font sizes site-wide. Each step scales
+     smoothly from mobile → large desktop. Use via the .t-* classes
+     below or directly as var(--font-…). */
+  --font-2xs: clamp(0.62rem, 0.58rem + 0.18vw, 0.72rem);
+  --font-xs:  clamp(0.72rem, 0.68rem + 0.2vw, 0.82rem);
+  --font-sm:  clamp(0.8rem, 0.76rem + 0.25vw, 0.92rem);
+  --font-base: clamp(0.9rem, 0.86rem + 0.3vw, 1.05rem);
+  --font-lg:  clamp(1rem, 0.94rem + 0.45vw, 1.25rem);
+  --font-xl:  clamp(1.2rem, 1.08rem + 0.7vw, 1.65rem);
+  --font-2xl: clamp(1.5rem, 1.28rem + 1.1vw, 2.1rem);
+  --font-3xl: clamp(1.8rem, 1.45rem + 1.7vw, 2.8rem);
+  --font-4xl: clamp(2.2rem, 1.6rem + 2.8vw, 4.6rem);
+  --font-5xl: clamp(2.8rem, 1.8rem + 4.6vw, 7.5rem);
+
+  /* Weight scale */
+  --fw-light: 300;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-black: 800;
 }
 
 * {
@@ -20,13 +43,18 @@
 }
 html {
   scroll-behavior: smooth;
+  /* Gentle fluid root so every rem-based (Tailwind) size gets a touch of
+     responsiveness; the --font-* scale below does the main heavy lifting. */
+  font-size: clamp(15.5px, 0.95rem + 0.18vw, 17px);
 }
 body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
   font-family: "Inter", system-ui, sans-serif;
-  font-weight: 400;
+  font-size: var(--font-base);
+  font-weight: var(--fw-regular);
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
@@ -39,38 +67,53 @@ body {
   padding-inline: clamp(1.1rem, 4vw, 4.5rem);
 }
 
-/* ---------- Typography ---------- */
+/* ---------- Typography ----------
+   All sizes draw from the centralized --font-* scale in :root.
+   Headings use Manrope; body/labels use Inter. */
 .display-xl {
   font-family: "Manrope", sans-serif;
-  font-weight: 800;
+  font-weight: var(--fw-black);
   line-height: 0.96;
   letter-spacing: -0.03em;
-  font-size: clamp(2.8rem, 7.5vw, 7.5rem);
+  font-size: var(--font-5xl);
 }
 .display-lg {
   font-family: "Manrope", sans-serif;
-  font-weight: 800;
+  font-weight: var(--fw-black);
   line-height: 1;
   letter-spacing: -0.025em;
-  font-size: clamp(2.2rem, 5vw, 4.6rem);
+  font-size: var(--font-4xl);
 }
 .heading-md {
   font-family: "Manrope", sans-serif;
-  font-weight: 700;
+  font-weight: var(--fw-bold);
   line-height: 1.1;
   letter-spacing: -0.015em;
-  font-size: clamp(1.6rem, 3.2vw, 2.6rem);
+  font-size: var(--font-2xl);
 }
 .eyebrow {
   font-family: "Inter", sans-serif;
-  font-weight: 600;
+  font-weight: var(--fw-semibold);
   text-transform: uppercase;
   letter-spacing: 0.28em;
-  font-size: clamp(0.66rem, 0.9vw, 0.78rem);
+  font-size: var(--font-2xs);
   color: var(--ink2);
 }
+
+/* ---------- Reusable semantic type classes ----------
+   Prefer these over ad-hoc text-size/weight utilities for consistency. */
+.t-h1 { font-family: "Manrope", sans-serif; font-size: var(--font-4xl); font-weight: var(--fw-black); line-height: 1.04; letter-spacing: -0.025em; }
+.t-h2 { font-family: "Manrope", sans-serif; font-size: var(--font-3xl); font-weight: var(--fw-bold); line-height: 1.1; letter-spacing: -0.02em; }
+.t-h3 { font-family: "Manrope", sans-serif; font-size: var(--font-2xl); font-weight: var(--fw-bold); line-height: 1.15; letter-spacing: -0.015em; }
+.t-h4 { font-family: "Manrope", sans-serif; font-size: var(--font-xl); font-weight: var(--fw-semibold); line-height: 1.2; }
+.t-title { font-family: "Manrope", sans-serif; font-size: var(--font-lg); font-weight: var(--fw-semibold); line-height: 1.3; }
+.t-body { font-size: var(--font-base); font-weight: var(--fw-regular); line-height: 1.65; }
+.t-body-sm { font-size: var(--font-sm); font-weight: var(--fw-regular); line-height: 1.6; }
+.t-small { font-size: var(--font-xs); font-weight: var(--fw-regular); line-height: 1.5; }
+.t-label { font-size: var(--font-2xs); font-weight: var(--fw-semibold); letter-spacing: 0.1em; text-transform: uppercase; }
+.t-price { font-family: "Manrope", sans-serif; font-size: var(--font-lg); font-weight: var(--fw-bold); letter-spacing: -0.01em; }
 .lead {
-  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  font-size: var(--font-lg);
   line-height: 1.65;
   color: var(--ink2);
 }
@@ -84,8 +127,8 @@ body {
   padding: clamp(0.8rem, 1.3vw, 1rem) clamp(1.5rem, 2.2vw, 2.1rem);
   border-radius: 999px;
   font-family: "Inter", sans-serif;
-  font-weight: 600;
-  font-size: clamp(0.72rem, 0.95vw, 0.85rem);
+  font-weight: var(--fw-semibold);
+  font-size: var(--font-xs);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   cursor: pointer;
@@ -192,3 +235,64 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* Stepora exploded-view range slider */
+.stepora-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 16px;
+  width: 16px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 3px solid #d97745;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  margin-top: -1px;
+}
+.stepora-range::-moz-range-thumb {
+  height: 16px;
+  width: 16px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 3px solid #d97745;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+}
+.stepora-range:focus {
+  outline: none;
+}
+.stepora-range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 9999px;
+}
+.stepora-range::-moz-range-track {
+  height: 6px;
+  border-radius: 9999px;
+}
+
+/* ---------- Our Story · animated ring showcase ---------- */
+@keyframes os-spin-cw { to { transform: rotate(360deg); } }
+@keyframes os-spin-ccw { to { transform: rotate(-360deg); } }
+@keyframes os-drift {
+  0%, 100% { transform: translate3d(-1.1%, -0.9%, 0); }
+  50%      { transform: translate3d(1.1%, 0.9%, 0); }
+}
+@keyframes os-badge-glow {
+  0%, 100% { box-shadow: inset 0 0 0 1px rgba(255,255,255,0.14), 0 0 18px -8px rgba(227,211,189,0.55); }
+  50%      { box-shadow: inset 0 0 0 1px rgba(255,255,255,0.24), 0 0 26px -2px rgba(227,211,189,0.9); }
+}
+
+/* thin metallic-glass ring: a rotating conic sheen masked to its edge */
+.os-ring {
+  position: absolute;
+  border-radius: 9999px;
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - var(--rw, 2px)), #000 calc(100% - var(--rw, 2px)));
+          mask: radial-gradient(farthest-side, transparent calc(100% - var(--rw, 2px)), #000 calc(100% - var(--rw, 2px)));
+  will-change: transform;
+}
+.os-spin-cw  { animation: os-spin-cw 42s linear infinite; }
+.os-spin-ccw { animation: os-spin-ccw 34s linear infinite; }
+.os-spin-slow { animation: os-spin-cw 64s linear infinite; }
+.os-drift    { animation: os-drift 10s ease-in-out infinite; }
+.os-orbit    { position: absolute; inset: 0; will-change: transform; }
+.os-badge-glow { animation: os-badge-glow 3.8s ease-in-out infinite; }

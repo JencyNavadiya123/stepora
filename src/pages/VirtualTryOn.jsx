@@ -1,11 +1,34 @@
 import { useState, useEffect, useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
-import { Info } from "lucide-react";
+import { Info, Hand, Check } from "lucide-react";
 import Breadcrumb from "../components/common/Breadcrumb";
 import { byGender, getProduct } from "../data/products";
 import { BRANDS } from "../data/brands";
 
 const GENDERS = ["men", "women", "kids"];
+
+// Many products ship a background-removed cutout at /products/<name>-cut.png.
+// Prefer it for a clean, elegant card; fall back to the studio image if there
+// is no cutout, so every product still shows something.
+const cutFor = (image) => {
+  if (!image) return null;
+  return image.replace(/(\.[a-z0-9]+)$/i, "-cut$1");
+};
+
+// Image that tries the cutout first and falls back to the original on error.
+function CutoutImage({ image, alt, className }) {
+  const [src, setSrc] = useState(cutFor(image) || image);
+  useEffect(() => setSrc(cutFor(image) || image), [image]);
+  return (
+    <img
+      src={src}
+      alt={alt}
+      loading="lazy"
+      onError={() => src !== image && setSrc(image)}
+      className={className}
+    />
+  );
+}
 
 // Each product has a pre-rendered "wearing" photo at /worn/<design>.png (shoe on a
 // matching model's foot). Fall back to the studio shot if one is missing.
@@ -31,8 +54,15 @@ export default function VirtualTryOn() {
     initial ? initial.sizes[Math.floor(initial.sizes.length / 2)] : null
   );
   const [imgOk, setImgOk] = useState(true);
+  const [dragOver, setDragOver] = useState(false);
 
   const pool = byGender(gender).filter((p) => brand === "all" || p.brand === brand);
+
+  const selectProduct = (p) => {
+    if (!p) return;
+    setProduct(p);
+    setSize(p.sizes[Math.floor(p.sizes.length / 2)]);
+  };
 
   // When the ?product= id in the URL changes (e.g. clicking "Try on" on any shoe
   // while already on this page), jump straight to that product.
@@ -60,6 +90,15 @@ export default function VirtualTryOn() {
 
   useEffect(() => setImgOk(true), [product]);
 
+  // Drop handler — a shoe card dropped onto the model stage swaps the worn photo.
+  const handleDrop = (e) => {
+    e.preventDefault();
+    setDragOver(false);
+    const id = e.dataTransfer.getData("text/plain");
+    const p = id && getProduct(id);
+    if (p) selectProduct(p);
+  };
+
   // Prefer a "worn on a model" image at /worn/<design>.png. If a product doesn't
   // have one yet (e.g. a brand-new product), fall back to its studio shot so the
   // try-on still works for EVERY product — no per-product setup required.
@@ -72,11 +111,11 @@ export default function VirtualTryOn() {
       <Breadcrumb trail={[{ label: "Virtual Try-On" }]} />
       <div className="mt-5 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="eyebrow text-terra">Innovation</p>
+          <p className="eyebrow text-terra">Virtual Fitting Room</p>
           <h1 className="mt-2 font-heading text-3xl sm:text-4xl font-extrabold text-navy">Virtual Try-On</h1>
         </div>
         <p className="max-w-md text-sm text-ink2">
-          See how any pair looks worn on a model. Pick an audience and a style to preview it on the foot.
+          Drag any shoe onto the model to see it worn — or tap a style to try it on. Works with every product in the catalog.
         </p>
       </div>
 
@@ -90,17 +129,39 @@ export default function VirtualTryOn() {
       </div>
 
       <div className="mt-8 grid gap-8 lg:grid-cols-12">
-        {/* Worn preview */}
+        {/* Worn preview — drop zone */}
         <div className="lg:col-span-7">
-          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl border border-line bg-gradient-to-b from-[#eef0f1] to-[#e3e5e7]">
-            {stageSrc && (
+          <div
+            onDragOver={(e) => {
+              e.preventDefault();
+              setDragOver(true);
+            }}
+            onDragLeave={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget)) setDragOver(false);
+            }}
+            onDrop={handleDrop}
+            aria-label="Model stage. Drop a shoe here to try it on."
+            className={`relative aspect-[4/5] w-full overflow-hidden rounded-3xl border bg-gradient-to-b from-[#eef0f1] to-[#e3e5e7] transition-all ${
+              dragOver ? "border-terra ring-4 ring-terra/20" : "border-line"
+            }`}
+          >
+            {showingWorn ? (
               <img
                 key={stageSrc}
                 src={stageSrc}
-                alt={product ? `${product.brandName} ${product.name} ${showingWorn ? "worn" : "preview"}` : "Try-on preview"}
+                alt={product ? `${product.brandName} ${product.name} worn` : "Try-on preview"}
                 onError={() => setImgOk(false)}
-                className={showingWorn ? "h-full w-full object-cover" : "h-full w-full object-contain p-8 md:p-12"}
+                className="h-full w-full object-cover"
               />
+            ) : (
+              product && (
+                <CutoutImage
+                  key={product.id}
+                  image={product.image}
+                  alt={`${product.brandName} ${product.name} preview`}
+                  className="h-full w-full object-contain p-8 md:p-12"
+                />
+              )
             )}
             {/* Mode badge — tells the shopper whether this is a true worn shot
                 or a studio preview (shown for products without a worn image). */}
@@ -113,6 +174,19 @@ export default function VirtualTryOn() {
               <div className="absolute bottom-4 left-4 rounded-xl bg-white/90 px-4 py-2.5 backdrop-blur">
                 <p className="text-[0.65rem] font-semibold uppercase tracking-wider text-ink2">{product.brandName}</p>
                 <p className="font-heading text-sm font-bold text-navy">{product.name}</p>
+              </div>
+            )}
+            {/* Hint + drag overlay */}
+            {!dragOver && (
+              <span className="pointer-events-none absolute bottom-4 right-4 hidden items-center gap-1.5 rounded-full bg-navy/80 px-3 py-1.5 text-[0.65rem] font-semibold text-white backdrop-blur sm:flex">
+                <Hand size={13} /> Drag a shoe here
+              </span>
+            )}
+            {dragOver && (
+              <div className="pointer-events-none absolute inset-0 z-10 grid place-items-center bg-navy/10">
+                <span className="rounded-full bg-navy px-5 py-3 text-sm font-semibold text-white shadow-xl">
+                  Drop to try it on
+                </span>
               </div>
             )}
           </div>
@@ -144,16 +218,26 @@ export default function VirtualTryOn() {
               </select>
             </Field>
 
-            <Field label="Choose a style">
+            <Field label="Drag a style onto the model — or tap it">
               <div className="grid max-h-72 grid-cols-3 gap-2 overflow-y-auto pr-1">
                 {pool.map((p) => (
                   <button
                     key={p.id}
-                    onClick={() => setProduct(p)}
-                    className={`overflow-hidden rounded-lg border-2 bg-bg p-1 transition-colors ${product?.id === p.id ? "border-terra" : "border-line hover:border-navy"}`}
-                    title={p.name}
+                    draggable
+                    onDragStart={(e) => {
+                      e.dataTransfer.setData("text/plain", p.id);
+                      e.dataTransfer.effectAllowed = "copy";
+                    }}
+                    onClick={() => selectProduct(p)}
+                    className={`group relative cursor-grab overflow-hidden rounded-xl border-2 bg-gradient-to-b from-white to-[#f3f2ee] p-1 transition-colors active:cursor-grabbing ${product?.id === p.id ? "border-terra" : "border-line hover:border-navy"}`}
+                    title={`Drag ${p.name} onto the model or tap to try on`}
                   >
-                    <img src={p.image} alt={p.name} className="aspect-square w-full object-contain" />
+                    <CutoutImage image={p.image} alt={p.name} className="aspect-square w-full object-contain transition-transform duration-300 group-hover:scale-110" />
+                    {product?.id === p.id && (
+                      <span className="absolute right-1 top-1 grid h-5 w-5 place-items-center rounded-full bg-terra text-white">
+                        <Check size={12} />
+                      </span>
+                    )}
                   </button>
                 ))}
                 {!pool.length && <p className="col-span-3 text-sm text-ink2">No styles for this filter.</p>}

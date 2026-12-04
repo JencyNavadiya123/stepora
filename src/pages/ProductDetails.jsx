@@ -1,6 +1,6 @@
 import { useState, useMemo, useEffect } from "react";
-import { useParams, Navigate, Link, useNavigate } from "react-router-dom";
-import { Heart, ShoppingBag, Camera, Truck, RotateCcw, ShieldCheck, Check, Box, ZoomIn, ZoomOut } from "lucide-react";
+import { useParams, Navigate, Link } from "react-router-dom";
+import { Heart, ShoppingBag, Truck, RotateCcw, ShieldCheck, Check, ZoomIn, ZoomOut } from "lucide-react";
 import Breadcrumb from "../components/common/Breadcrumb";
 import Rating from "../components/common/Rating";
 import PriceDisplay from "../components/common/PriceDisplay";
@@ -10,14 +10,13 @@ import ProductGrid from "../components/common/ProductGrid";
 import { getProduct, PRODUCTS, byBrand } from "../data/products";
 import { useCart } from "../context/CartContext";
 import { useWishlist } from "../context/WishlistContext";
+import IndividualProductTryOn from "../components/try-on/IndividualProductTryOn";
 
 export default function ProductDetails() {
   const { id } = useParams();
   const product = getProduct(id);
   const cart = useCart();
   const wishlist = useWishlist();
-  const navigate = useNavigate();
-
   const [color, setColor] = useState(product?.colors[0]);
   const [activeImg, setActiveImg] = useState(product?.colors[0]?.imgs?.[0] || product?.image);
   const [size, setSize] = useState(null);
@@ -252,9 +251,7 @@ export default function ProductDetails() {
               <Heart size={16} fill={saved ? "#D97745" : "none"} stroke={saved ? "#D97745" : "currentColor"} />
               {saved ? "Saved" : "Wishlist"}
             </button>
-            <button onClick={() => navigate(`/try-on?product=${product.id}`)} className="btn btn-ghost !text-navy">
-              <Camera size={16} /> Try on
-            </button>
+            <IndividualProductTryOn product={product} className="btn btn-ghost !text-navy" />
           </div>
 
           {/* Trust row */}

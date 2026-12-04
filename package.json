@@ -4,10 +4,14 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "predev": "node --env-file-if-exists=.env scripts/generate-worn.mjs || echo \"[gen:worn] skipped — using studio fallbacks\"",
     "dev": "vite",
     "start": "vite",
+    "prebuild": "node --env-file-if-exists=.env scripts/generate-worn.mjs || echo \"[gen:worn] skipped — using studio fallbacks\"",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "gen:worn": "node --env-file-if-exists=.env scripts/generate-worn.mjs",
+    "bg": "node scripts/remove-bg.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^9.122.0",
@@ -21,6 +25,7 @@
     "three": "^0.187.0"
   },
   "devDependencies": {
+    "@imgly/background-removal-node": "^1.4.5",
     "@vitejs/plugin-react": "^4.0.0",
     "autoprefixer": "^10.4.0",
     "postcss": "^8.4.0",
